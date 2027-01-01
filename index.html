@@ -58,7 +58,7 @@
           <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-mark-dark.svg">
           <img src="./brand/chimein-mark-light.svg" width="38" height="38" alt="">
         </picture>
-        <span class="zh">Mac 本机听写</span><span class="en">On-device dictation for Mac</span>
+        <span class="zh">Mac 本机听写 · v0.8.0</span><span class="en">On-device dictation for Mac · v0.8.0</span>
       </div>
       <h1 id="headline">
         <span class="zh">中英文，<em>混着说<span>。</span></em></span>
@@ -138,19 +138,19 @@
       </div>
       <div class="features">
         <article>
-          <h3 class="zh">用习惯的输入法</h3><h3 class="en">Keep your input method</h3>
-          <p class="zh">给「按住说话」设一个顺手的快捷键。开启辅助功能权限后，就能在支持的输入框里听写。常用人名、术语和缩写，可以在个人词典里指定写法。</p>
-          <p class="en">Set a hold-to-talk shortcut and grant Accessibility access to dictate into supported fields. Add names, terms and abbreviations to your personal dictionary.</p>
+          <h3 class="zh">快捷键优先，统一原生设置</h3><h3 class="en">Shortcuts-first, unified native settings</h3>
+          <p class="zh">为「按住说话」或免按住模式录一个顺手的快捷键，在 Rust 与 NSH 打造的五页原生设置界面（听写、写作、词典、模型、隐私）中统一管理。开启辅助功能权限即可跨应用听写；常用人名、开发词汇与别名保存在本地个人词典里。</p>
+          <p class="en">Record hold-to-talk or hands-free shortcuts and manage everything in a unified five-page native macOS settings UI (Dictation, Writing, Dictionary, Models, Privacy) built with Rust, NSH and AppKit. Grant Accessibility to dictate across apps, with built-in developer terms and custom aliases kept in your local dictionary.</p>
         </article>
         <article>
-          <h3 class="zh">选一个本机语音模型</h3><h3 class="en">Pick a local speech model</h3>
-          <p class="zh">中英文混说，推荐 Qwen3-ASR 0.6B 识别整句。想边说边看，可以换用 Nemotron 3.5 Streaming 0.6B 并开启实时预览，英文人名和术语可能更容易听错。模型下载后，断网也能听写。</p>
-          <p class="en">Try Qwen3-ASR 0.6B for full sentences in Chinese and English. For Live Preview, switch to Nemotron 3.5 Streaming 0.6B. It may miss more English names and terms. Both work offline after download.</p>
+          <h3 class="zh">对比并下载本机语音模型</h3><h3 class="en">Compare and download local speech models</h3>
+          <p class="zh">在「听写」或「模型」中直接对比并下载经 SHA-256 校验的本地模型。中英文混说推荐 Qwen3-ASR 0.6B 识别整句；想边说边看，可以换用 Nemotron 3.5 Streaming 0.6B 并开启实时预览（流式识别可能更容易听错英文人名和术语）。模型下载后，断网也能在 Apple 芯片 Mac 上听写。</p>
+          <p class="en">Compare and download SHA-256-verified models directly from Dictation or Models. Use Qwen3-ASR 0.6B for full sentences in Chinese and English, or switch to Nemotron 3.5 Streaming 0.6B for opt-in Live Preview (streaming may miss more English names and terms). Both work offline on Apple silicon after download.</p>
         </article>
         <article>
-          <h3 class="zh">切错窗口，也能找回草稿</h3><h3 class="en">Recover a draft if focus moves</h3>
-          <p class="zh">无法确认写入时，茶米会在内存中保留最近一条草稿，最长 5 分钟。先检查原来的输入框，再按需从菜单栏复制。只有你点复制，剪贴板才会变。</p>
-          <p class="en">If insertion is uncertain, ChimeIn keeps the latest draft in memory for up to five minutes. Check the original field first. Your clipboard stays intact until you choose Copy in the menu bar.</p>
+          <h3 class="zh">无输入框自动复制，切错窗口找回草稿</h3><h3 class="en">No-editor copy and draft recovery</h3>
+          <p class="zh">在桌面或可确认的非输入区域用快捷键听写，最终文字会复制一次到剪贴板，随时粘贴。如果焦点移走或无法确认写入，茶米会在内存中保留最近一条失败草稿（最长 5 分钟）；先检查原来的输入框，再按需从菜单栏复制，失败时不会擅自改动剪贴板，也不阻塞下一次听写。</p>
+          <p class="en">Shortcut dictation on the desktop or a confirmed non-text surface copies the final text once, ready to paste. If focus moves or insertion is uncertain, ChimeIn keeps the latest failed draft in memory for up to five minutes. Check the original field first and copy manually from the menu bar—failures never clobber your clipboard or block the next utterance.</p>
         </article>
       </div>
     </section>
@@ -163,14 +163,14 @@
         </div>
         <div class="features">
           <article>
-            <h3 class="zh">云端文字处理默认关闭</h3><h3 class="en">Cloud processing starts off</h3>
-            <p class="zh">听写和本地规则整理无需 API 密钥。英文语法纠错和翻译需要连接文字模型。语音模型和文字模型可以分开选，密钥保存在 macOS 钥匙串里。</p>
-            <p class="en">Dictation and rule-based cleanup need no API key. English proofreading and translation require a text model, chosen separately from the speech model. Keys stay in macOS Keychain.</p>
+            <h3 class="zh">本地规则、Ollama 或自备密钥</h3><h3 class="en">Local rules, Ollama, or BYOK</h3>
+            <p class="zh">听写与本地规则整理无需 API 密钥。如需大模型整理、英文语法纠错（中文原样保留）或显式翻译（仅在说出「翻译一下」或「translate this」时触发），可在「写作」中连接本机 Ollama / LM Studio，或自备 OpenAI 兼容 / Anthropic 接口。语音与文字模型分开选择，API 密钥仅存放在 macOS 钥匙串中。茶米只编辑或翻译文本，绝不回答问题或替你发送。</p>
+            <p class="en">Dictation and rule-based Smart Organization need no API key. For LLM cleanup, English proofreading (keeping Chinese verbatim), or explicit translation (triggered only by “翻译一下” or “translate this”), connect local Ollama / LM Studio or a BYOK OpenAI-compatible / Anthropic endpoint in Writing. Speech and text models are independent, and API keys stay in macOS Keychain. ChimeIn only edits or translates text—it never answers questions or presses Send.</p>
           </article>
           <article>
-            <h3 class="zh">每项功能，分别授权</h3><h3 class="en">Give permission feature by feature</h3>
-            <p class="zh">要使用云端服务，请在「隐私」里分别授权智能整理、英文语法纠错或翻译。发送的文字可能含词典校正过的词，词典本身留在本机。更换服务商、接口地址或模型后，需重新授权。</p>
-            <p class="en">In Privacy, allow cloud cleanup, proofreading or translation separately. Text sent to your provider may include corrected terms. The dictionary stays local. A different provider, endpoint or model needs fresh consent.</p>
+            <h3 class="zh">云端文字默认关闭，按功能分别授权</h3><h3 class="en">Cloud text starts off, feature by feature</h3>
+            <p class="zh">要使用云端服务，请在「隐私」里分别为智能整理、英文语法纠错或翻译开启授权。发送的文字可能含词典校正过的词（翻译仅发送口令前的内容），音频和词典本身留在本机。更换服务商、接口地址或模型后，需重新授权。</p>
+            <p class="en">Cloud text processing is off by default. In Privacy, allow text sharing separately for Smart Organization, English proofreading, or translation. Sent text may include dictionary-corrected terms (translation sends only text before the trigger), while audio and your dictionary stay local. A different provider, endpoint, or model requires fresh consent.</p>
           </article>
         </div>
       </div>
@@ -180,10 +180,42 @@
         <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-mark-dark.svg">
         <img src="./brand/chimein-mark-light.svg" width="76" height="76" alt="">
       </picture>
-      <h2 class="zh">如何获取茶米？</h2><h2 class="en">Getting ChimeIn</h2>
-      <p class="zh">茶米目前还没有公开安装包。开发版从源码构建，<wbr>需要搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。</p>
-      <p class="en">There’s no public installer yet. The development build requires source access and a Mac with Apple silicon running macOS 14 or later.</p>
-      <a href="#demo"><span class="zh">回到听写示例</span><span class="en">Back to the demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <h2 class="zh">开源构建与平台进展</h2><h2 class="en">Open source &amp; availability</h2>
+      <p class="zh">茶米已以 MIT 协议在 GitHub 开源，并通过 GitHub 托管 CI 持续验证。<wbr>目前还没有公开签名安装包，可从源码自行构建。</p>
+      <p class="en">ChimeIn is open source under the MIT license on GitHub and verified on GitHub-hosted CI. There’s no public signed installer yet—build from source today.</p>
+      <div class="platforms">
+        <article>
+          <h3>macOS <span class="badge">v0.8.0</span></h3>
+          <p class="zh">Apple 芯片，macOS 14+。Rust + NSH + objc2 + Metal 原生应用，含统一设置、模型对比下载与可选 Inline 辅助程序。</p>
+          <p class="en">Apple silicon, macOS 14+. Native Rust + NSH + objc2 + Metal app with unified settings, model comparison and optional Inline helper.</p>
+        </article>
+        <article>
+          <h3>iPhone <span class="badge"><span class="zh">开发版</span><span class="en">Dev build</span></span></h3>
+          <p class="zh">iOS 18+ 源码构建。Rust 核心与本地 Qwen3-ASR（CPU），键盘扩展与录音逻辑已迁入 Rust（一次性插入仍需真机验证）。</p>
+          <p class="en">iOS 18+ source build. Rust core with on-device Qwen3-ASR (CPU); keyboard and recording logic live in Rust (device check pending).</p>
+        </article>
+        <article>
+          <h3>Android <span class="badge muted"><span class="zh">暂缓</span><span class="en">Deferred</span></span></h3>
+          <p class="zh">规划中的系统输入法（InputMethodService），尚未开始开发。</p>
+          <p class="en">Planned InputMethodService; not yet started.</p>
+        </article>
+      </div>
+      <div class="actions">
+        <a class="cta" href="https://github.com/NoSugarCoffee/ChimeIn" target="_blank" rel="noopener noreferrer">
+          <span class="zh">查看 GitHub 源码（MIT）</span><span class="en">Source on GitHub (MIT)</span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">
+          <span class="zh">更新日志</span><span class="en">Changelog</span>
+        </a>
+        <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/ACKNOWLEDGMENTS.md" target="_blank" rel="noopener noreferrer">
+          <span class="zh">致谢与许可</span><span class="en">Acknowledgments</span>
+        </a>
+        <a class="up" href="#demo">
+          <span class="zh">回到听写示例</span><span class="en">Back to the demo</span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
     </section>
   </main>
 </body>
