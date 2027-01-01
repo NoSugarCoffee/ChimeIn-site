@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>茶米 ChimeIn · Mac 上的本机中英文听写</title>
+  <meta name="description" content="在 Mac 上按住快捷键，中英文混着说。松开就写到光标处。语音在本机识别，下载模型后断网也能听写。">
+  <link rel="canonical" href="https://nosugarcoffee.github.io/ChimeIn-site/">
+  <meta property="og:url" content="https://nosugarcoffee.github.io/ChimeIn-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="茶米 ChimeIn · Mac 上的本机中英文听写">
+  <meta property="og:description" content="中英文混着说，松开就写到光标处。音频始终留在你的 Mac 上。">
+  <meta property="og:image" content="https://nosugarcoffee.github.io/ChimeIn-site/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="茶米 ChimeIn · 中英文，混着说。On-device dictation for Mac">
+  <meta name="twitter:image" content="https://nosugarcoffee.github.io/ChimeIn-site/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./brand/chimein-mark-light.svg">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./site.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="voice" viewBox="0 0 24 24"><path d="M3 10v4m4.5-9v14m4.5-17v20m4.5-15v10M21 9v6"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="logo" href="#top">
+      <picture class="zh">
+        <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-wordmark-zh-CN-dark.svg">
+        <img src="./brand/chimein-wordmark-zh-CN-light.svg" width="164" height="31" alt="茶米 ChimeIn">
+      </picture>
+      <picture class="en">
+        <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-wordmark-dark.svg">
+        <img src="./brand/chimein-wordmark-light.svg" width="114" height="32" alt="ChimeIn">
+      </picture>
+    </a>
+    <nav>
+      <a href="#dictation"><span class="zh">听写与模型</span><span class="en">Dictation</span></a>
+      <a href="#privacy"><span class="zh">隐私</span><span class="en">Privacy</span></a>
+      <a href="#access"><span class="zh">如何获取</span><span class="en">Availability</span></a>
+    </nav>
+    <button id="language" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <span class="zh" lang="en">English</span><span class="en" lang="zh-Hans">简体中文</span>
+    </button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="platform">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-mark-dark.svg">
+          <img src="./brand/chimein-mark-light.svg" width="38" height="38" alt="">
+        </picture>
+        <span class="zh">Mac 本机听写</span><span class="en">On-device dictation for Mac</span>
+      </div>
+      <h1 id="headline">
+        <span class="zh">中英文，<em>混着说<span>。</span></em></span>
+        <span class="en">Chinese and English.<br><em>One sentence<span>.</span></em></span>
+      </h1>
+      <p class="lead zh">按住快捷键说话，松开就写到光标处。<span>音频始终留在你的 Mac 上。</span></p>
+      <p class="lead en">Hold a shortcut to speak. Release to type at the cursor.<br>Your audio stays on your Mac.</p>
+      <div class="stage" id="demo">
+        <svg class="waves" viewBox="0 0 1440 430" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sound">
+              <stop offset="0" class="blue"/><stop offset=".15" class="teal"/>
+              <stop offset=".27" class="blue"/><stop offset=".7" class="teal"/>
+              <stop offset=".88" class="blue"/><stop offset="1" class="teal"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#sound)" id="ribbon"></g>
+        </svg>
+        <div class="sheet">
+          <div class="steps" role="group" aria-label="听写示例">
+            <button aria-pressed="true" aria-controls="example">
+              <svg aria-hidden="true"><use href="#voice"/></svg>
+              <span class="zh">原话</span><span class="en">Original</span>
+            </button>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+            <button aria-pressed="false" aria-controls="example">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h6m4-1 2.5 2.5 5-6"/></svg>
+              <span class="zh">校正整理</span><span class="en">Clean up</span>
+            </button>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+            <button aria-pressed="false" aria-controls="example">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3q4 0 4 3v12q0 3-4 3m8 0q-4 0-4-3V6q0-3 4-3M6 12h12"/></svg>
+              <span class="zh">插入文字</span><span class="en">Insert</span>
+            </button>
+          </div>
+          <div id="example" aria-live="polite" aria-atomic="true">
+            <div>
+              <p class="sample" lang="zh-Hans"><span class="filler">嗯，</span>明天的邀请先别发，<br>等 <b>Lisa</b> 确认一下 <b class="alias">zoom</b> 链接。</p>
+              <p class="hint zh">留意开头的语气词和 zoom 的大小写。</p>
+              <p class="hint en">“Um, hold off on tomorrow’s invite until Lisa checks the Zoom link.”</p>
+            </div>
+            <div hidden>
+              <p class="sample" lang="zh-Hans">明天的邀请先别发，<br>等 <b>Lisa</b> 确认一下 <b class="fixed">Zoom</b> 链接。</p>
+              <p class="hint zh">本地规则去掉「嗯」，个人词典把 zoom 写成 Zoom。</p>
+              <p class="hint en">Local rules drop “嗯” (um). Your dictionary changes zoom to Zoom.</p>
+            </div>
+            <div hidden>
+              <p class="sample inserted" lang="zh-Hans"><span>提醒一下，</span>明天的邀请先别发，<wbr>等 Lisa 确认一下 Zoom 链接。<i></i></p>
+              <p class="hint zh">接在草稿里继续改，茶米不会替你发送。</p>
+              <p class="hint en">Inserted after “A reminder,” in your draft. Keep editing and send it yourself.</p>
+            </div>
+          </div>
+          <button id="next">
+            <span><span class="zh">试试校正整理</span><span class="en">Clean up text</span></span>
+            <span hidden><span class="zh">插入到光标处</span><span class="en">Insert at cursor</span></span>
+            <span hidden><span class="zh">再看一次</span><span class="en">Start again</span></span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+      </div>
+      <p id="demo-label">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v4m0 5a3.3 3.3 0 0 1-6-2V9m-4 2v1a7 7 0 0 0 11 5.7M19 11v1q0 1.5-.5 2.5M12 19v3M9 22h6M2 2l20 20"/></svg>
+        <span class="zh">听写流程示意 · 仅展示预设文字，不调用麦克风</span>
+        <span class="en">Illustration with preset text · No microphone access</span>
+      </p>
+    </section>
+    <section class="wrap split" id="dictation">
+      <div>
+        <div class="label"><svg aria-hidden="true"><use href="#key"/></svg><span class="zh">日常听写</span><span class="en">Everyday dictation</span></div>
+        <h2 class="zh">说完一句，<br>接着用键盘写。</h2>
+        <h2 class="en">Speak a line.<br>Keep typing.</h2>
+        <div class="keys" aria-hidden="true">
+          <div>⇧</div>
+          <div><svg><use href="#voice"/></svg></div>
+          <div>Aa</div>
+        </div>
+      </div>
+      <div class="features">
+        <article>
+          <h3 class="zh">用习惯的输入法</h3><h3 class="en">Keep your input method</h3>
+          <p class="zh">给「按住说话」设一个顺手的快捷键。开启辅助功能权限后，就能在支持的输入框里听写。常用人名、术语和缩写，可以在个人词典里指定写法。</p>
+          <p class="en">Set a hold-to-talk shortcut and grant Accessibility access to dictate into supported fields. Add names, terms and abbreviations to your personal dictionary.</p>
+        </article>
+        <article>
+          <h3 class="zh">选一个本机语音模型</h3><h3 class="en">Pick a local speech model</h3>
+          <p class="zh">中英文混说，推荐 Qwen3-ASR 0.6B 识别整句。想边说边看，可以换用 Nemotron 3.5 Streaming 0.6B 并开启实时预览，英文人名和术语可能更容易听错。模型下载后，断网也能听写。</p>
+          <p class="en">Try Qwen3-ASR 0.6B for full sentences in Chinese and English. For Live Preview, switch to Nemotron 3.5 Streaming 0.6B. It may miss more English names and terms. Both work offline after download.</p>
+        </article>
+        <article>
+          <h3 class="zh">切错窗口，也能找回草稿</h3><h3 class="en">Recover a draft if focus moves</h3>
+          <p class="zh">无法确认写入时，茶米会在内存中保留最近一条草稿，最长 5 分钟。先检查原来的输入框，再按需从菜单栏复制。只有你点复制，剪贴板才会变。</p>
+          <p class="en">If insertion is uncertain, ChimeIn keeps the latest draft in memory for up to five minutes. Check the original field first. Your clipboard stays intact until you choose Copy in the menu bar.</p>
+        </article>
+      </div>
+    </section>
+    <section id="privacy">
+      <div class="wrap split">
+        <div>
+          <div class="label"><svg aria-hidden="true"><use href="#lock"/></svg><span class="zh">隐私</span><span class="en">Privacy</span></div>
+          <h2 class="zh">声音留在本机。<br>文字由你决定。</h2>
+          <h2 class="en">Audio stays local.<br>You control the text.</h2>
+        </div>
+        <div class="features">
+          <article>
+            <h3 class="zh">云端文字处理默认关闭</h3><h3 class="en">Cloud processing starts off</h3>
+            <p class="zh">听写和本地规则整理无需 API 密钥。英文语法纠错和翻译需要连接文字模型。语音模型和文字模型可以分开选，密钥保存在 macOS 钥匙串里。</p>
+            <p class="en">Dictation and rule-based cleanup need no API key. English proofreading and translation require a text model, chosen separately from the speech model. Keys stay in macOS Keychain.</p>
+          </article>
+          <article>
+            <h3 class="zh">每项功能，分别授权</h3><h3 class="en">Give permission feature by feature</h3>
+            <p class="zh">要使用云端服务，请在「隐私」里分别授权智能整理、英文语法纠错或翻译。发送的文字可能含词典校正过的词，词典本身留在本机。更换服务商、接口地址或模型后，需重新授权。</p>
+            <p class="en">In Privacy, allow cloud cleanup, proofreading or translation separately. Text sent to your provider may include corrected terms. The dictionary stays local. A different provider, endpoint or model needs fresh consent.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="access" class="wrap">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-mark-dark.svg">
+        <img src="./brand/chimein-mark-light.svg" width="76" height="76" alt="">
+      </picture>
+      <h2 class="zh">如何获取茶米？</h2><h2 class="en">Getting ChimeIn</h2>
+      <p class="zh">茶米目前还没有公开安装包。开发版从源码构建，<wbr>需要搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。</p>
+      <p class="en">There’s no public installer yet. The development build requires source access and a Mac with Apple silicon running macOS 14 or later.</p>
+      <a href="#demo"><span class="zh">回到听写示例</span><span class="en">Back to the demo</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+  </main>
+</body>
+</html>

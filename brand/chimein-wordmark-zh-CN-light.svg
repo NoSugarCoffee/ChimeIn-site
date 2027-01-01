@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338.725 64" fill="none" role="img" aria-label="茶米 ChimeIn">
+  <g transform="translate(2 5.28) scale(.835)">
+  <path d="M8.3 13.3H57.7" stroke="#11223c" stroke-width="5.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.2 8.4V18.1M44.8 8.4V18.1" stroke="#11223c" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6.7 34.15C15.8 31.6 24.5 27.6 30.1 22.75Q33 20.1 35.9 22.75C41.5 27.6 50.2 31.6 59.3 34.15" stroke="#11223c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.5 40.25H49.5" stroke="#11223c" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 32.55V50.95Q33 55.9 27.85 55.9H25.85" stroke="#11223c" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20.4 48.5Q16.1 52.25 10.1 54.25M45 48.5Q51.65 50.7 55.9 54.35" stroke="#11223c" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84.6 12.75Q88.2 16.6 90.65 21.3M119.55 12.55Q116.7 17.7 113.1 21.35" stroke="#11223c" stroke-width="6.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76.9 30.85H127.1" stroke="#11223c" stroke-width="5.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M99.3 31.15Q92.4 44.9 76.55 51.55M104.7 31.15Q111.6 44.9 127.45 51.55" stroke="#11223c" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M102 8.35V55.75" stroke="#11223c" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <g transform="translate(113.725 0)"><g transform="translate(4.4 -2.88) scale(1.09)"><path d="M34.5 17 A16.2 16.2 0 1 0 34.5 47" stroke="#0b54cd" stroke-width="5.7" stroke-linecap="round"/></g><g transform="translate(54 0)" fill="none" stroke="#11223c" stroke-width="6.12" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-44 0)"><path d="M44 14.6V49.2M44 35.9C44 29 48.5 24.55 54.8 24.55C60.9 24.55 64.4 28.45 64.4 35"/><path d="M64.4 34.5V46.8" stroke="#196fee"/>
+<path d="M76.2 24.7V52" stroke="#009b8c"/><circle cx="76.2" cy="13.6" r="3.76" stroke="none" fill="#11223c"/>
+<path d="M88 35.55C88 28.75 92.12 24.55 97.75 24.55C103.46 24.55 106.12 28.55 106.12 34.5V49.2M106.12 35.55C106.12 28.85 110.24 24.55 115.92 24.55C121.6 24.55 124.2 28.55 124.2 34.5V49.2"/><path d="M88 25.3V44.5" stroke="#3482f1"/>
+<path d="M134.35 35.8H156.78C156.55 29 152.71 24.4 145.87 24.4C138.6 24.4 133.85 29.78 133.85 37.19C133.85 44.94 139.22 50 146.9 50C150.65 50 153.56 48.93 156.01 46.49"/>
+<path stroke="#11223c" d="M168.5 14.7V49.2 M180.7 25.3V49.2M180.7 35.9C180.7 29 185.2 24.55 191.5 24.55C197.6 24.55 201.1 28.45 201.1 35V49.2"/></g></g></g>
+</svg>
