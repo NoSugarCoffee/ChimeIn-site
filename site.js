@@ -7,9 +7,9 @@ document.querySelector('#language').addEventListener('click', () => {
   const english = root.lang !== 'en';
   root.lang = english ? 'en' : 'zh-Hans';
   document.querySelector('.steps').setAttribute('aria-label', english ? 'Dictation demo' : '听写示例');
-  document.title = english ? 'ChimeIn · On-device Chinese and English dictation for Mac' : defaultTitle;
+  document.title = english ? 'ChimeIn · Local-first, model-neutral voice input for Mac' : defaultTitle;
   description.content = english
-    ? 'Dictate in Chinese and English in the same sentence. Audio stays on your Mac. Work offline after downloading a model.'
+    ? 'Local-first, cloud-optional, model-neutral voice input for Mac. Pure Rust & Metal on Apple silicon—swap speech and text models freely with explicit voice commands.'
     : defaultDescription;
 });
 

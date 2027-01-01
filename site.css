@@ -70,9 +70,29 @@ h1 .zh { padding-left: .52em }
 em { font-style: normal; color: var(--primary) }
 em span { color: var(--teal) }
 .lead { color: var(--muted); font-size: clamp(17px, 1.44vw, 21px); text-wrap: balance; margin-inline: 20px }
+.pills {
+  list-style: none;
+  padding: 0;
+  margin: 22px auto 0;
+  width: min(860px, 90%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.pills li {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
 html[lang=en] h1 { font-size: clamp(44px, 5vw, 76px); line-height: 1.04 }
 html[lang=en] .hero { padding-top: 2.8vh }
-.stage { position: relative; isolation: isolate; margin-top: clamp(32px, 5.8vh, 62px); scroll-margin-top: 20vh }
+.stage { position: relative; isolation: isolate; margin-top: clamp(28px, 4.8vh, 52px); scroll-margin-top: 20vh }
 .waves { position: absolute; z-index: -1; width: 100%; height: 128%; top: -14%; left: 0; stroke-width: 1.3; pointer-events: none }
 .blue { stop-color: var(--blue) }
 .teal { stop-color: var(--teal) }
@@ -103,6 +123,58 @@ html[lang=en] .hero { padding-top: 2.8vh }
 #next:active { filter: brightness(.94) }
 #next:has(> span:last-of-type:not([hidden])) svg { transform: rotate(180deg) }
 #demo-label { margin-top: 23px; color: var(--muted); font-size: 14px }
+.pillars-section { padding-block: clamp(56px, 7vw, 108px) clamp(24px, 3vw, 44px) }
+.pillars-head { max-width: 44em }
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 34px;
+}
+.pillars-grid article {
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--tint);
+}
+.pillars-grid .tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--local);
+  background: var(--mint);
+  margin-bottom: 12px;
+}
+.pillars-grid p { color: var(--muted); font-size: 15px; line-height: 1.8 }
+.roadmap-strip {
+  margin-top: 20px;
+  padding: 18px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.roadmap-strip strong { font-size: 15.5px; color: var(--ink) }
+.roadmap-items { display: flex; flex-wrap: wrap; gap: 8px }
+.chip {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  color: var(--ink);
+}
+.chip.live { color: var(--local); background: var(--mint); border-color: transparent }
+.chip.muted { color: var(--muted); background: var(--paper) }
 .split { display: grid; grid-template-columns: 45% 1fr; gap: 5%; padding-block: clamp(74px, 8.5vw, 134px) }
 .label { font-weight: 650; color: var(--primary); font-size: 16px }
 h2 { margin-top: 20px; font-size: clamp(35px, 3.4vw, 52px); line-height: 1.28; letter-spacing: -.036em }
@@ -217,6 +289,12 @@ h3 { font-size: 21px; line-height: 1.5; margin-bottom: 9px }
   .inserted { font-size: clamp(17px, 5vw, 24px); max-width: 15em }
   .hint { font-size: 14px; line-height: 1.55; min-height: 3.1em }
   #demo-label { font-size: 13px; gap: 5px; padding-inline: 12px }
+  .pills { margin-top: 16px; gap: 8px }
+  .pills li { font-size: 12.5px; padding: 6px 11px }
+  .pillars-section { padding-block: 48px 16px }
+  .pillars-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 24px }
+  .pillars-grid article { padding: 20px 20px }
+  .roadmap-strip { padding: 16px 18px }
   .split { display: block; padding-block: 64px }
   .keys { display: none }
   .features { margin-top: 36px }
