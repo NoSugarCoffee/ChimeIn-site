@@ -6,17 +6,17 @@
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-  <title>茶米 ChimeIn · 本地优先、模型中立的 Mac 中英混输语音输入</title>
-  <meta name="description" content="本地优先、云端可选、模型中立的 Mac 中英混输语音输入。Rust 原生应用壳配合 Apple 芯片 Metal 本地推理，自由切换语音与文字模型，支持安全受控的自然语音指令。">
+  <title>茶米 ChimeIn · 本地优先、模型中立的原生语音输入</title>
+  <meta name="description" content="本地优先、云端可选、模型中立的原生语音输入。音频永不出本机，Apple 芯片毫秒级边说边出字，自由切换语音与文字模型。">
   <link rel="canonical" href="https://trychimein.com/">
   <meta property="og:url" content="https://trychimein.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="茶米 ChimeIn · 本地优先、模型中立的 Mac 中英混输语音输入">
-  <meta property="og:description" content="本地优先、云端可选、模型中立的中英混输语音平台。音频始终留在你的 Mac 上，自由切换语音与文字模型。">
+  <meta property="og:title" content="茶米 ChimeIn · 本地优先、模型中立的原生语音输入">
+  <meta property="og:description" content="音频永不出本机，边说边出字，跨厂商自由切换语音与文字模型。">
   <meta property="og:image" content="https://trychimein.com/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="茶米 ChimeIn · 中英文，混着说。On-device dictation for Mac">
+  <meta property="og:image:alt" content="茶米 ChimeIn · 本地优先、模型中立的原生语音输入">
   <meta name="twitter:image" content="https://trychimein.com/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./brand/chimein-mark-light.svg">
@@ -25,248 +25,559 @@
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="voice" viewBox="0 0 24 24"><path d="M3 10v4m4.5-9v14m4.5-17v20m4.5-15v10M21 9v6"/></symbol>
-    <symbol id="key" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></symbol>
-    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="ic-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.6 3 7.8 7 9 4-1.2 7-4.4 7-9V6l-7-3Z"/><path d="m9.2 12.2 2 2 3.8-4"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="ic-key" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h9m-3 0v3m-3-3v2"/></symbol>
+    <symbol id="ic-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></symbol>
+    <symbol id="ic-android" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2.5"/><path d="M10 7h4M11 17h2"/></symbol>
+    <symbol id="ic-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5m0-4.5v4.5h4.5"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="ic-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></symbol>
+    <symbol id="ic-wave" viewBox="0 0 24 24"><path d="M4 10v4m4-7v10m4-13v16m4-12v8m4-5v2"/></symbol>
+    <symbol id="ic-cursor" viewBox="0 0 24 24"><path d="M9 4h6m-3 0v16m-3 0h6"/></symbol>
+    <symbol id="ic-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2.3-6-3m12 6v-3.5a3 3 0 0 0-.9-2.3c3-.3 6.2-1.5 6.2-6.6a5.1 5.1 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.4-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6.2 2.1 5.1 2.5 5.1 2.5a4.8 4.8 0 0 0-.1 3.5 5.1 5.1 0 0 0-1.4 3.6c0 5.1 3.2 6.3 6.2 6.6a3 3 0 0 0-.9 2.3V22"/></symbol>
   </svg>
-  <header class="wrap">
-    <a class="logo" href="#top">
-      <picture class="zh">
-        <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-wordmark-zh-CN-dark.svg">
-        <img src="./brand/chimein-wordmark-zh-CN-light.svg" width="164" height="31" alt="茶米 ChimeIn">
-      </picture>
-      <picture class="en">
-        <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-wordmark-dark.svg">
-        <img src="./brand/chimein-wordmark-light.svg" width="114" height="32" alt="ChimeIn">
-      </picture>
-    </a>
-    <nav>
-      <a href="#pillars"><span class="zh">核心优势</span><span class="en">Why ChimeIn</span></a>
-      <a href="#dictation"><span class="zh">模型与听写</span><span class="en">Models</span></a>
-      <a href="#privacy"><span class="zh">隐私</span><span class="en">Privacy</span></a>
-      <a href="#access"><span class="zh">如何获取</span><span class="en">Availability</span></a>
-    </nav>
-    <button id="language" type="button">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
-      <span class="zh" lang="en">English</span><span class="en" lang="zh-Hans">简体中文</span>
-    </button>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="platform">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-mark-dark.svg">
-          <img src="./brand/chimein-mark-light.svg" width="38" height="38" alt="">
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-logo" href="#overview" data-view-link="overview" aria-label="ChimeIn Home">
+        <picture class="zh">
+          <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-wordmark-zh-CN-dark.svg">
+          <img src="./brand/chimein-wordmark-zh-CN-light.svg" width="146" height="28" alt="茶米 ChimeIn">
         </picture>
-        <span class="zh">Mac 本机听写 · v0.9.0</span><span class="en">On-device dictation for Mac · v0.9.0</span>
+        <picture class="en">
+          <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-wordmark-dark.svg">
+          <img src="./brand/chimein-wordmark-light.svg" width="102" height="29" alt="ChimeIn">
+        </picture>
+      </a>
+
+      <div class="view-tabs" role="tablist" aria-label="页面导航">
+        <button type="button" role="tab" id="nav-overview" data-view="overview" aria-selected="true" aria-controls="view-overview">
+          <span class="zh">首页</span><span class="en">Overview</span>
+        </button>
+        <button type="button" role="tab" id="nav-roadmap" data-view="roadmap" aria-selected="false" aria-controls="view-roadmap">
+          <span class="zh">开源构建与跨端路线</span><span class="en">Open Source &amp; Roadmap</span>
+        </button>
       </div>
-      <h1 id="headline">
-        <span class="zh">中英文，<em>混着说<span>。</span></em></span>
-        <span class="en">Chinese and English.<br><em>One sentence<span>.</span></em></span>
-      </h1>
-      <p class="lead zh">本地优先、云端可选、模型中立的 Mac 语音输入。<span>音频永不出本机，语音与文字模型跨厂商自由切换。</span></p>
-      <p class="lead en">Local-first, cloud-optional, model-neutral voice input for Mac.<br>Audio never leaves your device. Swap speech and text models freely.</p>
-      <ul class="pills">
-        <li><span class="zh">本地优先 · 云端可选</span><span class="en">Local-First, Cloud-Optional</span></li>
-        <li><span class="zh">跨厂商模型中立</span><span class="en">Model-Neutral Across Vendors</span></li>
-        <li><span class="zh">自然语音指令 · 非 Agent</span><span class="en">Voice Commands · Non-Agent</span></li>
-        <li><span class="zh">原生 Rust + Metal 极速</span><span class="en">Fast &amp; Native · Rust + Metal</span></li>
-        <li><span class="zh">跨端 Rust 架构</span><span class="en">Cross-Platform Rust Architecture</span></li>
-      </ul>
-      <div class="stage" id="demo">
-        <svg class="waves" viewBox="0 0 1440 430" preserveAspectRatio="none" aria-hidden="true">
+
+      <div class="header-actions">
+        <button id="language" class="text-action" type="button">
+          <svg aria-hidden="true"><use href="#ic-globe"/></svg>
+          <span class="zh" lang="en">English</span>
+          <span class="en" lang="zh-Hans">简体中文</span>
+        </button>
+        <a class="text-action gh-link" href="https://github.com/NoSugarCoffee/ChimeIn" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#ic-github"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 1: OVERVIEW (Open-Canvas Editorial — Zero Nested Boxes)   -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div id="view-overview" class="view-panel" role="tabpanel" aria-labelledby="nav-overview">
+      <section class="hero">
+        <svg class="waves" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <linearGradient id="sound">
-              <stop offset="0" class="blue"/><stop offset=".15" class="teal"/>
-              <stop offset=".27" class="blue"/><stop offset=".7" class="teal"/>
-              <stop offset=".88" class="blue"/><stop offset="1" class="teal"/>
+            <linearGradient id="sound-wave">
+              <stop offset="0" class="stop-blue"/><stop offset=".25" class="stop-teal"/>
+              <stop offset=".55" class="stop-blue"/><stop offset=".85" class="stop-teal"/>
+              <stop offset="1" class="stop-blue"/>
             </linearGradient>
           </defs>
-          <g fill="none" stroke="url(#sound)" id="ribbon"></g>
+          <g fill="none" stroke="url(#sound-wave)" id="ribbon"></g>
         </svg>
-        <div class="sheet">
-          <div class="steps" role="group" aria-label="听写示例">
-            <button aria-pressed="true" aria-controls="example">
-              <svg aria-hidden="true"><use href="#voice"/></svg>
-              <span class="zh">原话</span><span class="en">Original</span>
-            </button>
-            <svg aria-hidden="true"><use href="#arrow"/></svg>
-            <button aria-pressed="false" aria-controls="example">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h6m4-1 2.5 2.5 5-6"/></svg>
-              <span class="zh">校正整理</span><span class="en">Clean up</span>
-            </button>
-            <svg aria-hidden="true"><use href="#arrow"/></svg>
-            <button aria-pressed="false" aria-controls="example">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3q4 0 4 3v12q0 3-4 3m8 0q-4 0-4-3V6q0-3 4-3M6 12h12"/></svg>
-              <span class="zh">插入文字</span><span class="en">Insert</span>
+
+        <div class="wrap hero-inner">
+          <h1 class="hero-title">
+            <span class="zh">你的声音，<em>留在本地<span>。</span></em></span>
+            <span class="en">Voice input,<br><em>on your terms<span>.</span></em></span>
+          </h1>
+          <p class="hero-lead zh">本地优先的原生语音输入：音频不出本机、边说边出字、跨厂商自由换模型。</p>
+          <p class="hero-lead en">Local-first native dictation: on-device audio, live streaming preview, and swappable models across vendors.</p>
+
+          <div class="hero-cta">
+            <a class="btn-primary" href="https://github.com/NoSugarCoffee/ChimeIn" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#ic-github"/></svg>
+              <span class="zh">在 GitHub 获取</span>
+              <span class="en">Get ChimeIn on GitHub</span>
+              <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+            </a>
+            <a class="link-inline" href="#roadmap" data-view-link="roadmap">
+              <span class="zh">开源构建与跨端路线</span>
+              <span class="en">Open Source &amp; Roadmap</span>
+              <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+            </a>
+          </div>
+
+          <a class="platform-line" href="#roadmap" data-view-link="roadmap" aria-label="查看跨端路线">
+            <span class="plat-item is-live"><span class="dot" aria-hidden="true"></span><strong>macOS</strong> <span class="zh">现已可用</span><span class="en">Available now</span></span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span class="plat-item"><strong>iOS</strong> <span class="zh">即将推出</span><span class="en">Coming soon</span></span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span class="plat-item"><strong>Android</strong> <span class="zh">规划中</span><span class="en">Planned</span></span>
+          </a>
+
+          <!-- Open-Canvas Dictation Focal Stage (NO outer white frame!) -->
+          <div class="hero-stage" id="showcase">
+            <div class="stage-tabs" role="tablist" aria-label="核心场景演示">
+              <button type="button" role="tab" id="tab-stream" aria-selected="true" aria-controls="panel-stream">
+                <span class="zh">边说边出</span><span class="en">Live Preview</span>
+              </button>
+              <button type="button" role="tab" id="tab-fix" aria-selected="false" aria-controls="panel-fix">
+                <span class="zh">自动改口</span><span class="en">Self-Correction</span>
+              </button>
+              <button type="button" role="tab" id="tab-translate" aria-selected="false" aria-controls="panel-translate">
+                <span class="zh">口令翻译</span><span class="en">Voice Translate</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Live Preview -->
+            <div class="stage-panel" role="tabpanel" id="panel-stream" aria-labelledby="tab-stream">
+              <div class="hud-capsule">
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="hud-text">
+                  <span class="zh">“明天下午三点开评审会，先过新版方案…”</span>
+                  <span class="en">“Design review at 3 PM tomorrow with the new plan…”</span>
+                </span>
+                <span class="hud-badge is-live">LIVE</span>
+              </div>
+              <div class="stage-flow" aria-hidden="true">
+                <span class="flow-line"></span>
+                <span class="flow-meta">79 ms · <span class="zh">本机流式</span><span class="en">Local stream</span></span>
+                <span class="flow-line"></span>
+              </div>
+              <p class="cursor-result zh">明天下午三点开评审会，先过新版方案<span class="caret" aria-hidden="true"></span></p>
+              <p class="cursor-result en">Design review at 3 PM tomorrow with the new plan<span class="caret" aria-hidden="true"></span></p>
+              <p class="stage-caption zh">说话的同时文字实时浮现，不必干等整段说完</p>
+              <p class="stage-caption en">Words appear as you speak—no waiting for the sentence to end</p>
+            </div>
+
+            <!-- Panel 2: Self-Correction -->
+            <div class="stage-panel" role="tabpanel" id="panel-fix" aria-labelledby="tab-fix" hidden>
+              <div class="hud-capsule">
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="hud-text">
+                  <span class="zh">“明天把版本发到测试环境，<del>不对，</del>直接发正式版”</span>
+                  <span class="en">“Ship the build to staging—<del>wait, no,</del> straight to production”</span>
+                </span>
+                <span class="hud-badge">⇧</span>
+              </div>
+              <div class="stage-flow" aria-hidden="true">
+                <span class="flow-line"></span>
+                <span class="flow-meta"><span class="zh">自动改口</span><span class="en">Auto-edit</span></span>
+                <span class="flow-line"></span>
+              </div>
+              <p class="cursor-result zh">明天把版本直接发正式版。<span class="caret" aria-hidden="true"></span></p>
+              <p class="cursor-result en">Ship the build straight to production.<span class="caret" aria-hidden="true"></span></p>
+              <p class="stage-caption zh">口误自动划掉，只把你最终想说的话写到光标处</p>
+              <p class="stage-caption en">Slip-ups disappear automatically—only your final intent lands</p>
+            </div>
+
+            <!-- Panel 3: Voice Translate -->
+            <div class="stage-panel" role="tabpanel" id="panel-translate" aria-labelledby="tab-translate" hidden>
+              <div class="hud-capsule">
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="hud-text">
+                  <span class="zh">“明天下午三点核对发布清单，<strong>翻译一下</strong>”</span>
+                  <span class="en">“明天下午三点核对发布清单，<strong>translate this</strong>”</span>
+                </span>
+                <span class="hud-badge">⇧</span>
+              </div>
+              <div class="stage-flow" aria-hidden="true">
+                <span class="flow-line"></span>
+                <span class="flow-meta"><span class="zh">口令翻译</span><span class="en">Voice command</span></span>
+                <span class="flow-line"></span>
+              </div>
+              <p class="cursor-result">Check the release checklist at 3 PM tomorrow.<span class="caret" aria-hidden="true"></span></p>
+              <p class="stage-caption zh">说完口令直接插入译文，绝不替你点击或发送</p>
+              <p class="stage-caption en">Inserts a clean translation right at your cursor—never hits Send</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Band 1: Local-First, Cloud-Optional (Full-Bleed Midnight Canvas) ── -->
+      <section class="band band-dark" id="privacy">
+        <div class="wrap split-row">
+          <div class="col-copy">
+            <h2 class="zh">本地优先，<br>云端完全可选。</h2>
+            <h2 class="en">Local-first.<br>Cloud-optional.</h2>
+            <p class="body-copy zh">音频 100% 留在本机，绝不上传。文字整理默认离线运行；需要更强改写或翻译时，再按功能接入自备云端模型，密钥仅存系统钥匙串。</p>
+            <p class="body-copy en">Audio stays 100% on your device and is never uploaded. Writing cleanup runs offline by default—opt in per feature with your own cloud model only when you choose.</p>
+
+            <div class="mode-switch" role="group" aria-label="运行模式切换">
+              <button type="button" class="is-active" data-privacy-mode="offline" aria-pressed="true">
+                <span class="zh">本机离线</span><span class="en">Offline</span>
+              </button>
+              <button type="button" data-privacy-mode="byok" aria-pressed="false">
+                <span class="zh">自备云端 BYOK</span><span class="en">Cloud BYOK</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-visual privacy-stage" data-mode="offline">
+            <div class="big-metrics">
+              <div class="metric">
+                <span class="metric-num">100%</span>
+                <span class="metric-label zh">音频本机识别</span>
+                <span class="metric-label en">On-device audio</span>
+              </div>
+              <div class="metric">
+                <span class="metric-num is-teal">0</span>
+                <span class="metric-label zh">音频上传云端</span>
+                <span class="metric-label en">Audio uploaded</span>
+              </div>
+            </div>
+
+            <div class="flat-route" aria-live="polite">
+              <span class="r-step is-local">
+                <svg aria-hidden="true"><use href="#ic-mic"/></svg>
+                <span class="zh">你的声音</span><span class="en">Your voice</span>
+              </span>
+              <span class="r-wire" aria-hidden="true"></span>
+              <span class="r-step is-local">
+                <svg aria-hidden="true"><use href="#ic-laptop"/></svg>
+                <span class="zh">本机识别</span><span class="en">Local speech</span>
+              </span>
+              <span class="r-wire r-wire-cloud" aria-hidden="true"></span>
+              <span class="r-step r-step-end">
+                <svg class="icon-offline" aria-hidden="true"><use href="#ic-lock"/></svg>
+                <svg class="icon-byok" aria-hidden="true"><use href="#ic-key"/></svg>
+                <span class="mode-offline"><span class="zh">全程离线出字</span><span class="en">100% offline</span></span>
+                <span class="mode-byok"><span class="zh">仅文字发自备模型</span><span class="en">Text only to BYOK</span></span>
+              </span>
+            </div>
+
+            <p class="dark-note">
+              <svg aria-hidden="true"><use href="#ic-shield"/></svg>
+              <span class="mode-offline">
+                <span class="zh">断网可用 · 无需账号 · 无订阅绑定</span>
+                <span class="en">Works offline · No account · No subscription</span>
+              </span>
+              <span class="mode-byok">
+                <span class="zh">按功能单独授权 · 密钥仅留本机钥匙串 · 音频永不上传</span>
+                <span class="en">Per-feature consent · Keys stay in Keychain · Audio never leaves</span>
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Band 2: Native Speed + Streaming Live Preview (Open White Canvas) ── -->
+      <section class="band band-white" id="speed">
+        <div class="wrap split-row is-reversed">
+          <div class="col-copy">
+            <h2 class="zh">原生极速，<br>边说边出字。</h2>
+            <h2 class="en">Native speed.<br>Live as you speak.</h2>
+            <p class="body-copy zh">原生轻巧，没有 Electron 拖累；Apple 芯片本机毫秒级出字。现已支持本地流式模型实时出字，并持续扩展至更多模型与光标框内直出。</p>
+            <p class="body-copy en">Built natively with zero Electron bloat for sub-second finish on Apple silicon. Local streaming models surface words as you speak—expanding to more models and inline cursor preview.</p>
+
+            <button type="button" class="replay-link" id="replay-stream">
+              <svg aria-hidden="true"><use href="#ic-replay"/></svg>
+              <span class="zh">重播实时出字</span>
+              <span class="en">Replay live stream</span>
             </button>
           </div>
-          <div id="example" aria-live="polite" aria-atomic="true">
-            <div>
-              <p class="sample" lang="zh-Hans"><span class="filler">嗯，</span>明天的邀请先别发，<br>等 <b>Lisa</b> 确认一下 <b class="alias">zoom</b> 链接。</p>
-              <p class="hint zh">留意开头的语气词和 zoom 的大小写。</p>
-              <p class="hint en">“Um, hold off on tomorrow’s invite until Lisa checks the Zoom link.”</p>
+
+          <div class="col-visual speed-stage">
+            <div class="speed-headline">
+              <span class="giant-num">79<small>ms</small></span>
+              <span class="speed-sub zh">Apple 芯片本机流式松手出字</span>
+              <span class="speed-sub en">Apple silicon local streaming finish</span>
             </div>
-            <div hidden>
-              <p class="sample" lang="zh-Hans">明天的邀请先别发，<br>等 <b>Lisa</b> 确认一下 <b class="fixed">Zoom</b> 链接。</p>
-              <p class="hint zh">本地规则去掉「嗯」，个人词典把 zoom 写成 Zoom。</p>
-              <p class="hint en">Local rules drop “嗯” (um). Your dictionary changes zoom to Zoom.</p>
+
+            <div class="flat-bars" aria-label="Local latency benchmarks">
+              <div class="bar-item">
+                <div class="bar-head">
+                  <span>Nemotron 3.5 <em class="bar-note zh">边说边出</em><em class="bar-note en">Live Preview</em></span>
+                  <span class="bar-ms">79 ms</span>
+                </div>
+                <div class="bar-rail"><span class="bar-fill is-teal"></span></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-head">
+                  <span>Qwen3-ASR 0.6B <em class="bar-note zh">高精度整句</em><em class="bar-note en">High accuracy</em></span>
+                  <span class="bar-ms">179 ms</span>
+                </div>
+                <div class="bar-rail"><span class="bar-fill is-blue"></span></div>
+              </div>
             </div>
-            <div hidden>
-              <p class="sample inserted" lang="zh-Hans"><span>提醒一下，</span>明天的邀请先别发，<wbr>等 Lisa 确认一下 Zoom 链接。<i></i></p>
-              <p class="hint zh">接在草稿里继续改，茶米不会替你发送。</p>
-              <p class="hint en">Inserted after “A reminder,” in your draft. Keep editing and send it yourself.</p>
+
+            <div class="hud-capsule is-compact" aria-live="polite">
+              <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="hud-text">
+                <span class="zh" id="stream-text-zh">今天下午三点，一起过一遍新版发布计划</span>
+                <span class="en" id="stream-text-en">Walk through the release plan at 3 PM</span>
+                <span class="caret is-on-dark" aria-hidden="true"></span>
+              </span>
+              <span class="hud-badge is-live">LIVE</span>
             </div>
           </div>
-          <button id="next">
-            <span><span class="zh">试试校正整理</span><span class="en">Clean up text</span></span>
-            <span hidden><span class="zh">插入到光标处</span><span class="en">Insert at cursor</span></span>
-            <span hidden><span class="zh">再看一次</span><span class="en">Start again</span></span>
-            <svg aria-hidden="true"><use href="#arrow"/></svg>
-          </button>
         </div>
-      </div>
-      <p id="demo-label">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v4m0 5a3.3 3.3 0 0 1-6-2V9m-4 2v1a7 7 0 0 0 11 5.7M19 11v1q0 1.5-.5 2.5M12 19v3M9 22h6M2 2l20 20"/></svg>
-        <span class="zh">听写流程示意 · 仅展示预设文字，不调用麦克风</span>
-        <span class="en">Illustration with preset text · No microphone access</span>
-      </p>
-    </section>
-    <section class="wrap pillars-section" id="pillars">
-      <div class="pillars-head">
-        <div class="label"><svg aria-hidden="true"><use href="#voice"/></svg><span class="zh">核心优势</span><span class="en">Why ChimeIn</span></div>
-        <h2 class="zh">本地起步，模型自由，边界清晰。</h2>
-        <h2 class="en">Local by default. Model-neutral by design.</h2>
-      </div>
-      <div class="pillars-grid">
-        <article>
-          <span class="tag"><span class="zh">架构级隐私</span><span class="en">Privacy by architecture</span></span>
-          <h3 class="zh">本地优先，云端可选</h3><h3 class="en">Local-First, Cloud-Optional</h3>
-          <p class="zh">音频永不出本机，下载模型后在 Apple 芯片 Mac 上完全离线听写，个人词典也始终留在本机，无需账号、订阅或静默遥测。需要更强的智能整理、英文语法纠错或显式翻译时，可随时按功能单独开启自备密钥（BYOK）云端文字模型——默认关闭、密钥仅存 macOS 钥匙串，不被迫全上云，也不被锁死在纯本地。</p>
-          <p class="en">Audio never leaves your Mac. Offline dictation and your personal dictionary stay on-device with no account, subscription, or silent telemetry. When you want stronger Smart Organization, English proofreading, or explicit translation, opt in per feature with your own BYOK cloud text model—off by default, keys only in macOS Keychain, neither forced into the cloud nor locked out of it.</p>
-        </article>
-        <article>
-          <span class="tag"><span class="zh">跨厂商自由切换</span><span class="en">Zero vendor lock-in</span></span>
-          <h3 class="zh">模型中立，自由换模型</h3><h3 class="en">Model-Neutral Across Vendors</h3>
-          <p class="zh">不绑定单一 AI 厂商或固定运行时，语音识别与文字处理解耦选择。本地语音模型可在阿里千问 Qwen3-ASR 0.6B（中英整句）与 NVIDIA Nemotron 3.5 Streaming 0.6B（实时预览）间对比切换；文字后端自由连接离线本地规则、本机 Ollama / LM Studio，或自备密钥接入 OpenAI 兼容接口（OpenRouter、DeepSeek、Gemini、OpenAI 等）与 Anthropic。</p>
-          <p class="en">Never locked into one AI vendor or fixed runtime—speech and text layers are decoupled. Swap SHA-256-verified local speech models between Alibaba Qwen3-ASR 0.6B (whole-sentence mixed speech) and NVIDIA Nemotron 3.5 Streaming 0.6B (Live Preview), and pair them with offline local rules, local Ollama / LM Studio, or BYOK OpenAI-compatible (OpenRouter, DeepSeek, Gemini, OpenAI) and Anthropic endpoints.</p>
-        </article>
-        <article>
-          <span class="tag"><span class="zh">纯输入工具边界</span><span class="en">Non-agent safety</span></span>
-          <h3 class="zh">自然语音指令，严守输入边界</h3><h3 class="en">Explicit Voice Commands, Safely Bounded</h3>
-          <p class="zh">自然口述的同时可直接下达明确的文字指令：在「写作」中开启「按口令翻译」并完成当前连接授权后，句尾说出「翻译一下」或「translate this」即可直接插入译文——仅发送口令前的内容（可能含词典校正后的词），紧邻的直接否定（如「不用翻译一下」「don’t translate this」）或引用提及不会误触发；口述句中自我纠正（如「不」「不对」「算了」）与编号列举，由智能整理自动规整。茶米只产出可编辑文本——绝不是会执行命令、点击界面、回答问题或擅自发送的 Agent。</p>
-          <p class="en">Speak naturally and issue explicit text commands inline: after enabling Translate on request in Writing and satisfying the active connection’s consent, end a sentence with “翻译一下” or “translate this” to insert a clean translation—sending only the text before the trigger (which may include dictionary-corrected terms) and ignoring direct preceding negations (such as “不用翻译一下” / “don’t translate this”) or quoted mentions. Speak mid-sentence self-corrections (“不对” / “算了”) and enumerations for Smart Organization. Strictly a writing tool—never an agent that runs commands, clicks UI, or presses Send.</p>
-        </article>
-        <article>
-          <span class="tag"><span class="zh">Rust 原生 + Metal</span><span class="en">Rust-native + Metal</span></span>
-          <h3 class="zh">原生极速，轻量低延迟</h3><h3 class="en">Fast &amp; Native on Apple Silicon</h3>
-          <p class="zh">应用壳与产品逻辑采用 Rust 原生实现（objc2 + NSH），配合 transcribe.cpp 调用 Apple 芯片 Metal 本地推理，无 Electron / 浏览器壳开销；在 Apple 芯片 Metal 下使用内置 0.6B 模型时，本地实测热态松手出字中位延迟可达亚秒级（Qwen3-ASR 0.6B 为 179 ms、Nemotron 3.5 为 79 ms；CPU 或更大模型会更慢），流式模型还支持按需实时预览。致力于保留中文语境中的英文术语、人名、数字与否定词，并提供经校验的单次写入、无输入框自动复制与 5 分钟草稿找回。</p>
-          <p class="en">Rust-native app shell and product logic (objc2 + NSH) paired with local Metal ASR via transcribe.cpp—no Electron or heavy browser shell—reaching sub-second warm release-to-final medians on Apple silicon Metal with the shipped 0.6B models (179 ms for Qwen3-ASR 0.6B, 79 ms for Nemotron 3.5; CPU or larger models are slower), plus opt-in Live Preview with streaming models. Aims to preserve mixed Chinese–English terms, names, numbers, and negation, with verified single writes, no-editor copy protection, and 5-minute draft recovery.</p>
-        </article>
-      </div>
-      <div class="roadmap-strip">
-        <strong class="zh">围绕共享 Rust 契约推进的跨端路线</strong>
-        <strong class="en">Cross-platform roadmap built around shared Rust contracts</strong>
-        <div class="roadmap-items">
-          <span class="chip live"><span class="zh">macOS · 现已可用</span><span class="en">macOS · Available now</span></span>
-          <span class="chip"><span class="zh">iOS · 即将推出（开发中）</span><span class="en">iOS · Coming soon (in progress)</span></span>
-          <span class="chip muted"><span class="zh">Android · 规划中（稍后排期）</span><span class="en">Android · Planned</span></span>
+      </section>
+
+      <!-- ── Band 3: Model-Neutral Across Vendors (Open Tinted Canvas) ── -->
+      <section class="band band-tint" id="models">
+        <div class="wrap split-row">
+          <div class="col-copy">
+            <h2 class="zh">跨厂商模型中立，<br>随时替换。</h2>
+            <h2 class="en">Model-neutral.<br>Zero lock-in.</h2>
+            <p class="body-copy zh">语音识别与文字整理彻底解耦。自由搭配不同厂商的本地或云端模型，不被任何单一平台或订阅绑架。</p>
+            <p class="body-copy en">Speech recognition and text cleanup are completely decoupled. Mix local and cloud models from any vendor with zero subscription lock-in.</p>
+
+            <p class="combo-readout" id="combo-bar" data-cloud="false" aria-live="polite">
+              <span class="combo-active" id="combo-asr">Qwen3-ASR 0.6B</span>
+              <span class="combo-sep" aria-hidden="true">→</span>
+              <span class="combo-active">
+                <span class="zh" id="combo-llm-zh">本地规则</span>
+                <span class="en" id="combo-llm-en">Local rules</span>
+              </span>
+              <span class="combo-tag">
+                <span class="status-local"><span class="zh">· 100% 离线</span><span class="en">· 100% Offline</span></span>
+                <span class="status-byok"><span class="zh">· 音频本机 / 文字 BYOK</span><span class="en">· Audio local / Text BYOK</span></span>
+              </span>
+            </p>
+          </div>
+
+          <div class="col-visual picker-stage">
+            <div class="track-row">
+              <span class="track-label zh">语音模型</span>
+              <span class="track-label en">Speech</span>
+              <div class="chip-list" role="group" aria-label="语音模型选择" data-picker="asr">
+                <button type="button" class="is-selected" data-name="Qwen3-ASR 0.6B" aria-pressed="true">Qwen3-ASR</button>
+                <button type="button" data-name="Nemotron 3.5" aria-pressed="false">Nemotron</button>
+                <button type="button" data-name="SenseVoice Small" aria-pressed="false">SenseVoice</button>
+                <button type="button" data-name="Parakeet TDT" aria-pressed="false">Parakeet</button>
+              </div>
+            </div>
+
+            <div class="track-row">
+              <span class="track-label zh">文字模型</span>
+              <span class="track-label en">Writing</span>
+              <div class="chip-list" role="group" aria-label="文字模型选择" data-picker="llm">
+                <button type="button" class="is-selected" data-name-zh="本地规则" data-name-en="Local rules" data-cloud="false" aria-pressed="true">
+                  <span class="zh">本地规则</span><span class="en">Local rules</span>
+                </button>
+                <button type="button" data-name-zh="Ollama" data-name-en="Ollama" data-cloud="false" aria-pressed="false">Ollama</button>
+                <button type="button" data-name-zh="OpenRouter" data-name-en="OpenRouter" data-cloud="true" aria-pressed="false">OpenRouter</button>
+                <button type="button" data-name-zh="DeepSeek" data-name-en="DeepSeek" data-cloud="true" aria-pressed="false">DeepSeek</button>
+                <button type="button" data-name-zh="OpenAI" data-name-en="OpenAI" data-cloud="true" aria-pressed="false">OpenAI</button>
+                <button type="button" data-name-zh="Anthropic" data-name-en="Anthropic" data-cloud="true" aria-pressed="false">Anthropic</button>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-    <section class="wrap split" id="dictation">
-      <div>
-        <div class="label"><svg aria-hidden="true"><use href="#key"/></svg><span class="zh">日常听写</span><span class="en">Everyday dictation</span></div>
-        <h2 class="zh">说完一句，<br>接着用键盘写。</h2>
-        <h2 class="en">Speak a line.<br>Keep typing.</h2>
-        <div class="keys" aria-hidden="true">
-          <div>⇧</div>
-          <div><svg><use href="#voice"/></svg></div>
-          <div>Aa</div>
+      </section>
+
+      <!-- ── Band 4: Safely Bounded Voice Commands (Open White Canvas) ── -->
+      <section class="band band-white" id="commands">
+        <div class="wrap split-row is-reversed">
+          <div class="col-copy">
+            <h2 class="zh">自然语音指令，<br>绝不越权。</h2>
+            <h2 class="en">Spoken edits,<br>safely bounded.</h2>
+            <p class="body-copy zh">口误自动改口，句尾说出「翻译一下」直接出译文。茶米始终只是输入工具——只帮你写好字，绝不替你点按钮或发送消息。</p>
+            <p class="body-copy en">Correct yourself mid-sentence or end with “translate this” for instant translation. Strictly a writing tool—it outputs editable text and never clicks or hits Send.</p>
+
+            <p class="safety-line">
+              <svg aria-hidden="true"><use href="#ic-shield"/></svg>
+              <span class="zh">只产出可编辑文本 · 绝非越权 Agent</span>
+              <span class="en">Editable text only · Never an autonomous agent</span>
+            </p>
+          </div>
+
+          <div class="col-visual command-stage">
+            <p class="cmd-before zh">“明天三点发版，<del>不对，</del>四点发版，<em>翻译一下</em>”</p>
+            <p class="cmd-before en">“Ship at 3 PM—<del>wait,</del> 4 PM tomorrow, <em>translate this</em>”</p>
+            <div class="cmd-arrow" aria-hidden="true"><svg><use href="#ic-arrow-down"/></svg></div>
+            <p class="cmd-after">Release at 4 PM tomorrow.<span class="caret" aria-hidden="true"></span></p>
+          </div>
         </div>
-      </div>
-      <div class="features">
-        <article>
-          <h3 class="zh">快捷键优先，统一原生设置</h3><h3 class="en">Shortcuts-first, unified native settings</h3>
-          <p class="zh">为「按住说话」或免按住模式录一个顺手的快捷键，在 Rust 与 NSH 打造的五页原生设置界面（听写、写作、词典、模型、隐私）中统一管理，并支持菜单栏切换中英文界面。开启辅助功能权限即可跨应用听写；常用人名、开发词汇与别名保存在本地个人词典里。</p>
-          <p class="en">Record hold-to-talk or hands-free shortcuts and manage everything in a unified five-page native macOS settings UI (Dictation, Writing, Dictionary, Models, Privacy) built with Rust, NSH, and AppKit, with menu-bar EN/ZH switching. Grant Accessibility to dictate across apps, with built-in developer terms and custom aliases kept on-device.</p>
-        </article>
-        <article>
-          <h3 class="zh">对比并下载本机语音模型</h3><h3 class="en">Compare and download local speech models</h3>
-          <p class="zh">在「听写」页可打开模型对比，在「模型」页可直接对比并下载经 SHA-256 校验的本地模型。中英文混说推荐千问 Qwen3-ASR 0.6B 识别整句；想边说边看，可以换用 Nemotron 3.5 Streaming 0.6B 并开启实时预览（流式识别可能更容易听错英文人名和术语）。模型下载后，断网也能在 Apple 芯片 Mac 上听写。</p>
-          <p class="en">Open model comparison from Dictation, or compare and download SHA-256-verified models directly in Models. Use Qwen3-ASR 0.6B for full sentences in Chinese and English, or switch to Nemotron 3.5 Streaming 0.6B for opt-in Live Preview (streaming may miss more English names and terms). Both work offline on Apple silicon after download.</p>
-        </article>
-        <article>
-          <h3 class="zh">无输入框自动复制，切错窗口找回草稿</h3><h3 class="en">No-editor copy and draft recovery</h3>
-          <p class="zh">在桌面或可确认的非输入区域用快捷键听写，最终文字会复制一次到剪贴板，随时粘贴。如果焦点移走或无法确认写入，茶米会在内存中保留最近一条失败草稿（最长 5 分钟）；先检查原来的输入框，再按需从菜单栏复制，失败时不会擅自改动剪贴板，也不阻塞下一次听写。</p>
-          <p class="en">Shortcut dictation on the desktop or a confirmed non-text surface copies the final text once, ready to paste. If focus moves or insertion is uncertain, ChimeIn keeps the latest failed draft in memory for up to five minutes. Check the original field first and copy manually from the menu bar—failures never clobber your clipboard or block the next utterance.</p>
-        </article>
-      </div>
-    </section>
-    <section id="privacy">
-      <div class="wrap split">
-        <div>
-          <div class="label"><svg aria-hidden="true"><use href="#lock"/></svg><span class="zh">本地优先 · 云端可选</span><span class="en">Local-First, Cloud-Optional</span></div>
-          <h2 class="zh">声音留在本机。<br>云端完全可选。</h2>
-          <h2 class="en">Audio stays local.<br>Cloud is strictly opt-in.</h2>
+      </section>
+
+      <!-- ── Band 5: Three-Beat Workflow Strip (Open Hairline Strip) ── -->
+      <section class="band band-steps" id="how">
+        <div class="wrap">
+          <h2 class="steps-title zh">三步，融入你的键盘流</h2>
+          <h2 class="steps-title en">Three beats. Zero friction.</h2>
+          <ol class="steps-row">
+            <li>
+              <svg class="step-icon" aria-hidden="true"><use href="#ic-keyboard"/></svg>
+              <h3 class="zh">按住快捷键</h3><h3 class="en">Hold your key</h3>
+              <p class="zh">任何应用里随时呼出，不抢窗口焦点。</p>
+              <p class="en">Invoke anywhere without stealing focus.</p>
+            </li>
+            <li>
+              <svg class="step-icon" aria-hidden="true"><use href="#ic-wave"/></svg>
+              <h3 class="zh">自然开口说</h3><h3 class="en">Speak naturally</h3>
+              <p class="zh">边说边出字，口误随时改口。</p>
+              <p class="en">Words stream live; correct yourself freely.</p>
+            </li>
+            <li>
+              <svg class="step-icon" aria-hidden="true"><use href="#ic-cursor"/></svg>
+              <h3 class="zh">直达光标处</h3><h3 class="en">Lands at cursor</h3>
+              <p class="zh">松手即上屏，接着用键盘继续写。</p>
+              <p class="en">Clean text drops in—keep typing seamlessly.</p>
+            </li>
+          </ol>
         </div>
-        <div class="features">
-          <article>
-            <h3 class="zh">离线规则、本机 Ollama 或自备密钥 BYOK</h3><h3 class="en">Offline rules, local Ollama, or BYOK</h3>
-            <p class="zh">听写与本地规则智能整理无需任何 API 密钥。如需大模型整理、英文语法纠错（中文原样保留）或显式翻译（在「写作」中开启「按口令翻译」并满足当前连接授权后，仅在句尾说出「翻译一下」或「translate this」时触发，紧邻的直接否定或引用提及不会误触发），可在「写作」中连接本机 Ollama / LM Studio，或自备 OpenAI 兼容 / Anthropic 接口。语音与文字模型独立切换，API 密钥仅存放在 macOS 钥匙串中，保存密钥不会发出任何请求。</p>
-            <p class="en">Dictation and rule-based Smart Organization need no API key. For LLM cleanup, English proofreading (keeping Chinese verbatim), or explicit translation (after enabling Translate on request in Writing and satisfying the active connection’s consent, triggered only by trailing “翻译一下” or “translate this” and ignoring direct preceding negations or quoted mentions), connect local Ollama / LM Studio or a BYOK OpenAI-compatible / Anthropic endpoint in Writing. Speech and text models are independent, API keys live only in macOS Keychain, and saving a key sends nothing.</p>
+      </section>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- VIEW 2: OPEN SOURCE & CROSS-PLATFORM ROADMAP (#roadmap)        -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div id="view-roadmap" class="view-panel" role="tabpanel" aria-labelledby="nav-roadmap" hidden>
+      <section class="roadmap-hero">
+        <div class="wrap roadmap-head">
+          <h1 class="roadmap-title">
+            <span class="zh">开源构建与<em>跨端路线<span>。</span></em></span>
+            <span class="en">Open Source &amp; <em>Roadmap<span>.</span></em></span>
+          </h1>
+          <p class="hero-lead zh">MIT 协议完全开源，同一套本地优先的隐私边界与输入体验，从 Mac 延伸到多端。</p>
+          <p class="hero-lead en">Open source under MIT. One local-first voice experience—starting on Mac, expanding to mobile.</p>
+        </div>
+      </section>
+
+      <section class="roadmap-platforms wrap">
+        <div class="plat-columns">
+          <article class="plat-col is-live">
+            <div class="plat-status">
+              <svg aria-hidden="true"><use href="#ic-laptop"/></svg>
+              <span class="status-text is-live"><span class="dot" aria-hidden="true"></span><span class="zh">现已可用 · v0.9.0</span><span class="en">Available now · v0.9.0</span></span>
+            </div>
+            <h2>macOS</h2>
+            <p class="zh">Apple 芯片 · macOS 14+。本地听写、流式预览、模型切换与语音写作工具现已可从源码构建使用。</p>
+            <p class="en">Apple silicon · macOS 14+. On-device dictation, live preview, model switching, and writing tools ready to build today.</p>
           </article>
-          <article>
-            <h3 class="zh">云端文字默认关闭，按功能绑定目标授权</h3><h3 class="en">Cloud text starts off, authorized feature by feature</h3>
-            <p class="zh">云端文字处理默认全部关闭；在「隐私」里分别为智能整理、英文语法纠错或翻译开启授权。发送的文字可能含词典校正过的词（翻译仅发送口令前的内容），音频和词典本身永不出本机，本地失败也绝不静默回退到云端。更换服务商、接口地址或模型后，必须重新授权。</p>
-            <p class="en">Cloud text processing starts off by default. In Privacy, allow text sharing separately for Smart Organization, English proofreading, or translation. Sent text may include dictionary-corrected terms (translation sends only text before the trigger), audio and your dictionary never leave your Mac, and local failures never silently fall back to the cloud. Changing provider, endpoint, or model requires fresh consent.</p>
+
+          <article class="plat-col">
+            <div class="plat-status">
+              <svg aria-hidden="true"><use href="#ic-phone"/></svg>
+              <span class="status-text is-soon"><span class="zh">即将推出</span><span class="en">Coming soon</span></span>
+            </div>
+            <h2>iOS</h2>
+            <p class="zh">iOS 18+ 开发中。本机离线听写与可选系统键盘，正在完成真机体验验证。</p>
+            <p class="en">In active development for iOS 18+. On-device dictation and optional keyboard undergoing device validation.</p>
+          </article>
+
+          <article class="plat-col">
+            <div class="plat-status">
+              <svg aria-hidden="true"><use href="#ic-android"/></svg>
+              <span class="status-text"><span class="zh">规划中</span><span class="en">Planned</span></span>
+            </div>
+            <h2>Android</h2>
+            <p class="zh">系统语音输入法已列入跨端路线图，将在桌面与 iOS 里程碑稳定后推进。</p>
+            <p class="en">System voice input method on the roadmap, scheduled after macOS and iOS milestones.</p>
           </article>
         </div>
-      </div>
-    </section>
-    <section id="access" class="wrap">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-mark-dark.svg">
-        <img src="./brand/chimein-mark-light.svg" width="76" height="76" alt="">
-      </picture>
-      <h2 class="zh">开源构建与跨端路线</h2><h2 class="en">Open source &amp; cross-platform status</h2>
-      <p class="zh">茶米已以 MIT 协议在 GitHub 开源，并通过 GitHub 托管 CI 持续验证。<wbr>围绕共享 Rust 契约与隐私边界向多端演进：目前还没有公开签名安装包，macOS 可立即从源码构建。</p>
-      <p class="en">ChimeIn is open source under the MIT license on GitHub and verified on GitHub-hosted CI. Built around shared Rust contracts and privacy boundaries—there’s no public signed installer yet, and macOS builds from source today.</p>
-      <div class="platforms">
-        <article>
-          <h3>macOS <span class="badge"><span class="zh">现已可用 · v0.9.0</span><span class="en">Available now · v0.9.0</span></span></h3>
-          <p class="zh">Apple 芯片，macOS 14+。Rust 原生应用壳（NSH + objc2）配合 Metal 本地识别，含统一设置、模型对比下载、双语写作工具与可选 Inline 辅助程序。</p>
-          <p class="en">Apple silicon, macOS 14+. Rust-native app shell (NSH + objc2) with local Metal ASR, unified settings, model comparison, bilingual writing tools, and optional Inline helper.</p>
-        </article>
-        <article>
-          <h3>iOS <span class="badge"><span class="zh">即将推出（开发中）</span><span class="en">Coming soon (in progress)</span></span></h3>
-          <p class="zh">iOS 18+ 开发版（需从源码构建）。本地 Qwen3-ASR（CPU）与共享模型校验，键盘扩展与录音核心逻辑已迁入 Rust（一次性插入仍需真机验证）。</p>
-          <p class="en">iOS 18+ dev source build. On-device Qwen3-ASR (CPU) with shared model-registry verification; keyboard and recording logic live in Rust (device check pending).</p>
-        </article>
-        <article>
-          <h3>Android <span class="badge muted"><span class="zh">规划中（稍后排期）</span><span class="en">Planned</span></span></h3>
-          <p class="zh">规划中的系统输入法（InputMethodService），暂缓，尚未开始开发。</p>
-          <p class="en">Planned InputMethodService (deferred); not yet started.</p>
-        </article>
-      </div>
-      <div class="actions">
-        <a class="cta" href="https://github.com/NoSugarCoffee/ChimeIn" target="_blank" rel="noopener noreferrer">
-          <span class="zh">查看 GitHub 源码（MIT）</span><span class="en">Source on GitHub (MIT)</span>
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-        <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">
-          <span class="zh">更新日志</span><span class="en">Changelog</span>
-        </a>
-        <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/ACKNOWLEDGMENTS.md" target="_blank" rel="noopener noreferrer">
-          <span class="zh">致谢与许可</span><span class="en">Acknowledgments</span>
-        </a>
-        <a class="up" href="#demo">
-          <span class="zh">回到听写示例</span><span class="en">Back to the demo</span>
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-      </div>
-    </section>
+      </section>
+
+      <section class="roadmap-build wrap">
+        <div class="build-split">
+          <div class="build-col">
+            <div class="build-title-row">
+              <h2 class="zh">在 Mac 上从源码构建</h2>
+              <h2 class="en">Build on Mac today</h2>
+              <button type="button" class="copy-inline" id="copy-cmd">
+                <svg aria-hidden="true"><use href="#ic-copy"/></svg>
+                <span class="copy-default"><span class="zh">复制命令</span><span class="en">Copy</span></span>
+                <span class="copy-done" hidden><span class="zh">已复制</span><span class="en">Copied</span></span>
+              </button>
+            </div>
+            <p class="build-desc zh">目前尚未提供公开签名安装包，Apple 芯片 Mac 可直接本地打包体验。</p>
+            <p class="build-desc en">No public signed installer yet—build locally on Apple silicon (macOS 14+).</p>
+
+            <pre class="terminal-block"><code id="build-cmd">git clone https://github.com/NoSugarCoffee/ChimeIn.git
+cd ChimeIn/apps/macos &amp;&amp; ./package.sh
+open out/ChimeIn.app</code></pre>
+
+            <p class="build-foot zh">打开应用后在「模型」下载本机语音模型，即可按住快捷键开始听写。</p>
+            <p class="build-foot en">Open the app, download a local speech model in Models, and hold your shortcut to dictate.</p>
+          </div>
+
+          <div class="links-col">
+            <h2 class="zh">开源仓库与文档</h2>
+            <h2 class="en">Repository &amp; docs</h2>
+            <p class="build-desc zh">所有设计原则、架构决策与更新日志均在 GitHub 公开维护。</p>
+            <p class="build-desc en">Principles, architecture decisions, and release notes are maintained openly on GitHub.</p>
+
+            <ul class="clean-links">
+              <li>
+                <a href="https://github.com/NoSugarCoffee/ChimeIn" target="_blank" rel="noopener noreferrer">
+                  <span class="zh">GitHub 源码仓库</span><span class="en">GitHub Repository</span>
+                  <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">
+                  <span class="zh">版本更新日志</span><span class="en">Changelog</span>
+                  <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">
+                  <span class="zh">架构与设计决策</span><span class="en">Architecture &amp; ADRs</span>
+                  <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+                  <span class="zh">参与贡献与 MIT 许可</span><span class="en">Contributing &amp; MIT License</span>
+                  <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="roadmap-back">
+          <a class="link-inline" href="#overview" data-view-link="overview">
+            <svg aria-hidden="true"><use href="#ic-arrow-left"/></svg>
+            <span class="zh">返回首页</span>
+            <span class="en">Back to Overview</span>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./brand/chimein-mark-dark.svg">
+          <img src="./brand/chimein-mark-light.svg" width="22" height="22" alt="">
+        </picture>
+        <span class="zh">茶米 ChimeIn · MIT 开源</span>
+        <span class="en">ChimeIn · Open source under MIT</span>
+      </div>
+      <div class="footer-links">
+        <a href="#roadmap" data-view-link="roadmap">
+          <span class="zh">开源与路线</span><span class="en">Open Source &amp; Roadmap</span>
+        </a>
+        <a href="https://github.com/NoSugarCoffee/ChimeIn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">
+          <span class="zh">架构文档</span><span class="en">Architecture</span>
+        </a>
+        <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+          <span class="zh">参与贡献</span><span class="en">Contributing</span>
+        </a>
+        <a href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+          <span class="zh">MIT 协议</span><span class="en">MIT License</span>
+        </a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
