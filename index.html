@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>茶米 ChimeIn · 本地优先、模型中立的 Mac 中英混输语音输入</title>
-  <meta name="description" content="本地优先、云端可选、模型中立的 Mac 中英混输语音输入。纯 Rust 与 Metal 亚秒级本地出字，自由切换语音与文字模型，支持安全受控的自然语音指令。">
+  <meta name="description" content="本地优先、云端可选、模型中立的 Mac 中英混输语音输入。Rust 原生应用壳配合 Apple 芯片 Metal 本地推理，自由切换语音与文字模型，支持安全受控的自然语音指令。">
   <link rel="canonical" href="https://trychimein.com/">
   <meta property="og:url" content="https://trychimein.com/">
   <meta property="og:type" content="website">
@@ -155,14 +155,14 @@
         <article>
           <span class="tag"><span class="zh">纯输入工具边界</span><span class="en">Non-agent safety</span></span>
           <h3 class="zh">自然语音指令，严守输入边界</h3><h3 class="en">Explicit Voice Commands, Safely Bounded</h3>
-          <p class="zh">自然口述的同时可直接下达明确的文字指令：句尾说出「翻译一下」或「translate this」即可直接插入译文（引用或否定提及不会误触发）；口述句中自我纠正（如「不」「不对」「算了」）与编号列举，由智能整理自动规整。茶米只产出可编辑文本——绝不是会执行命令、点击界面、回答问题或擅自发送的 Agent。</p>
-          <p class="en">Speak naturally and issue explicit text commands inline: end a sentence with “翻译一下” or “translate this” to insert a clean translation (quoted or negated mentions are ignored), or speak mid-sentence self-corrections (“不对” / “算了”) and enumerations for automatic Smart Organization. Strictly a writing tool—never an autonomous agent that runs commands, clicks UI, or presses Send.</p>
+          <p class="zh">自然口述的同时可直接下达明确的文字指令：在「写作」中开启「按口令翻译」并完成当前连接授权后，句尾说出「翻译一下」或「translate this」即可直接插入译文——仅发送口令前的内容（可能含词典校正后的词），紧邻的直接否定（如「不用翻译一下」「don’t translate this」）或引用提及不会误触发；口述句中自我纠正（如「不」「不对」「算了」）与编号列举，由智能整理自动规整。茶米只产出可编辑文本——绝不是会执行命令、点击界面、回答问题或擅自发送的 Agent。</p>
+          <p class="en">Speak naturally and issue explicit text commands inline: after enabling Translate on request in Writing and satisfying the active connection’s consent, end a sentence with “翻译一下” or “translate this” to insert a clean translation—sending only the text before the trigger (which may include dictionary-corrected terms) and ignoring direct preceding negations (such as “不用翻译一下” / “don’t translate this”) or quoted mentions. Speak mid-sentence self-corrections (“不对” / “算了”) and enumerations for Smart Organization. Strictly a writing tool—never an agent that runs commands, clicks UI, or presses Send.</p>
         </article>
         <article>
-          <span class="tag"><span class="zh">纯 Rust + Metal</span><span class="en">Rust + Metal</span></span>
+          <span class="tag"><span class="zh">Rust 原生 + Metal</span><span class="en">Rust-native + Metal</span></span>
           <h3 class="zh">原生极速，轻量低延迟</h3><h3 class="en">Fast &amp; Native on Apple Silicon</h3>
-          <p class="zh">纯 Rust（objc2 + NSH）打造并调用 Apple Silicon Metal 本地推理，无 Electron / 浏览器壳开销，松手即可亚秒级本地出字（流式模型还支持更低延迟的实时预览）。致力于保留中文语境中的英文术语、人名、数字与否定词，并提供经校验的单次跨应用写入、无输入框自动复制与 5 分钟内存草稿找回。</p>
-          <p class="en">Built in pure Rust (objc2 + NSH) with local Metal ASR—no Electron or heavy browser shell—delivering sub-second local transcription on release (plus low-latency Live Preview with streaming models). Aims to preserve English technical terms, names, numbers, and negation in Chinese speech, with verified single writes, no-editor copy protection, and 5-minute draft recovery.</p>
+          <p class="zh">应用壳与产品逻辑采用 Rust 原生实现（objc2 + NSH），配合 transcribe.cpp 调用 Apple 芯片 Metal 本地推理，无 Electron / 浏览器壳开销；在 Apple 芯片 Metal 下使用内置 0.6B 模型时，本地实测热态松手出字中位延迟可达亚秒级（Qwen3-ASR 0.6B 为 179 ms、Nemotron 3.5 为 79 ms；CPU 或更大模型会更慢），流式模型还支持按需实时预览。致力于保留中文语境中的英文术语、人名、数字与否定词，并提供经校验的单次写入、无输入框自动复制与 5 分钟草稿找回。</p>
+          <p class="en">Rust-native app shell and product logic (objc2 + NSH) paired with local Metal ASR via transcribe.cpp—no Electron or heavy browser shell—reaching sub-second warm release-to-final medians on Apple silicon Metal with the shipped 0.6B models (179 ms for Qwen3-ASR 0.6B, 79 ms for Nemotron 3.5; CPU or larger models are slower), plus opt-in Live Preview with streaming models. Aims to preserve mixed Chinese–English terms, names, numbers, and negation, with verified single writes, no-editor copy protection, and 5-minute draft recovery.</p>
         </article>
       </div>
       <div class="roadmap-strip">
@@ -214,8 +214,8 @@
         <div class="features">
           <article>
             <h3 class="zh">离线规则、本机 Ollama 或自备密钥 BYOK</h3><h3 class="en">Offline rules, local Ollama, or BYOK</h3>
-            <p class="zh">听写与本地规则智能整理无需任何 API 密钥。如需大模型整理、英文语法纠错（中文原样保留）或显式翻译（仅在句尾说出「翻译一下」或「translate this」时触发，引用或否定提及不会误触发），可在「写作」中连接本机 Ollama / LM Studio，或自备 OpenAI 兼容 / Anthropic 接口。语音与文字模型独立切换，API 密钥仅存放在 macOS 钥匙串中，保存密钥不会发出任何请求。</p>
-            <p class="en">Dictation and rule-based Smart Organization need no API key. For LLM cleanup, English proofreading (keeping Chinese verbatim), or explicit translation (triggered only by trailing “翻译一下” or “translate this”, ignoring quoted or negated mentions), connect local Ollama / LM Studio or a BYOK OpenAI-compatible / Anthropic endpoint in Writing. Speech and text models are independent, API keys live only in macOS Keychain, and saving a key sends nothing.</p>
+            <p class="zh">听写与本地规则智能整理无需任何 API 密钥。如需大模型整理、英文语法纠错（中文原样保留）或显式翻译（在「写作」中开启「按口令翻译」并满足当前连接授权后，仅在句尾说出「翻译一下」或「translate this」时触发，紧邻的直接否定或引用提及不会误触发），可在「写作」中连接本机 Ollama / LM Studio，或自备 OpenAI 兼容 / Anthropic 接口。语音与文字模型独立切换，API 密钥仅存放在 macOS 钥匙串中，保存密钥不会发出任何请求。</p>
+            <p class="en">Dictation and rule-based Smart Organization need no API key. For LLM cleanup, English proofreading (keeping Chinese verbatim), or explicit translation (after enabling Translate on request in Writing and satisfying the active connection’s consent, triggered only by trailing “翻译一下” or “translate this” and ignoring direct preceding negations or quoted mentions), connect local Ollama / LM Studio or a BYOK OpenAI-compatible / Anthropic endpoint in Writing. Speech and text models are independent, API keys live only in macOS Keychain, and saving a key sends nothing.</p>
           </article>
           <article>
             <h3 class="zh">云端文字默认关闭，按功能绑定目标授权</h3><h3 class="en">Cloud text starts off, authorized feature by feature</h3>
@@ -236,8 +236,8 @@
       <div class="platforms">
         <article>
           <h3>macOS <span class="badge"><span class="zh">现已可用 · v0.9.0</span><span class="en">Available now · v0.9.0</span></span></h3>
-          <p class="zh">Apple 芯片，macOS 14+。纯 Rust + NSH + objc2 + Metal 原生应用，含统一设置、模型对比下载、双语写作工具与可选 Inline 辅助程序。</p>
-          <p class="en">Apple silicon, macOS 14+. Native Rust + NSH + objc2 + Metal app with unified settings, model comparison, bilingual writing tools, and optional Inline helper.</p>
+          <p class="zh">Apple 芯片，macOS 14+。Rust 原生应用壳（NSH + objc2）配合 Metal 本地识别，含统一设置、模型对比下载、双语写作工具与可选 Inline 辅助程序。</p>
+          <p class="en">Apple silicon, macOS 14+. Rust-native app shell (NSH + objc2) with local Metal ASR, unified settings, model comparison, bilingual writing tools, and optional Inline helper.</p>
         </article>
         <article>
           <h3>iOS <span class="badge"><span class="zh">即将推出（开发中）</span><span class="en">Coming soon (in progress)</span></span></h3>

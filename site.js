@@ -9,7 +9,7 @@ document.querySelector('#language').addEventListener('click', () => {
   document.querySelector('.steps').setAttribute('aria-label', english ? 'Dictation demo' : '听写示例');
   document.title = english ? 'ChimeIn · Local-first, model-neutral voice input for Mac' : defaultTitle;
   description.content = english
-    ? 'Local-first, cloud-optional, model-neutral voice input for Mac. Pure Rust & Metal on Apple silicon—swap speech and text models freely with explicit voice commands.'
+    ? 'Local-first, cloud-optional, model-neutral voice input for Mac. Rust-native app shell with local Metal ASR on Apple silicon—swap speech and text models freely with explicit voice commands.'
     : defaultDescription;
 });
 
