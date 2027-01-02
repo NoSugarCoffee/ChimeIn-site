@@ -1,264 +1,153 @@
+const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
-const description = document.querySelector('meta[name="description"]');
-const viewTabsNav = document.querySelector('.view-tabs');
-const stageTabs = document.querySelector('.stage-tabs');
-const privacyGroup = document.querySelector('.mode-switch');
-const asrGroup = document.querySelector('[data-picker="asr"]');
-const llmGroup = document.querySelector('[data-picker="llm"]');
-
-const META = {
+const sentence = $('#sentence');
+const replay = $('#replay');
+const sceneButtons = [...document.querySelectorAll('.scenes button')];
+const screenButtons = [...document.querySelectorAll('[data-screen]')];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const strings = {
   zh: {
-    lang: 'zh-Hans',
-    titleOverview: '茶米 ChimeIn · 本地优先、模型中立的原生语音输入',
-    titleRoadmap: '开源构建与跨端路线 · 茶米 ChimeIn',
-    desc: '本地优先、云端可选、模型中立的原生语音输入。音频永不出本机，Apple 芯片毫秒级边说边出字，自由切换语音与文字模型。',
-    navLabel: '页面导航',
-    tabsLabel: '核心场景演示',
-    privacyLabel: '运行模式切换',
-    asrLabel: '语音模型选择',
-    llmLabel: '文字模型选择',
+    title: document.title,
+    play: '播放演示', stop: '结束演示', edit: '听写示例，可编辑', ready: '现在可以接着打字。',
+    scenes: '输入演示', settings: '查看 Mac 设置截图', copy: '复制', copied: '已复制', manual: '已选中，请手动复制',
+    dictionary: '词典中的改字建议，科色 → Cursor', voice: '语音输入中已开启千问实时预览', models: '模型设置中的五款本地语音模型',
+    keyboard: 'iPhone 拼音键盘与「你好」候选词',
+    examples: [
+      ['今天先不要', '发布这个版本，', '\n等 Lisa 确认一下 API，', '明天再决定。'],
+      ['周二开会，', '不对，', '改到周三', '下午三点。'],
+      ['明天的评审会', '改到', '下午三点。', '翻译一下。']
+    ],
+    finals: [null, '周三下午三点开会。', 'Tomorrow’s review is moving to 3 PM.']
   },
   en: {
-    lang: 'en',
-    titleOverview: 'ChimeIn · Voice input, on your terms',
-    titleRoadmap: 'Open Source & Roadmap · ChimeIn',
-    desc: 'Local-first native dictation: on-device audio, live streaming preview, and swappable models across vendors.',
-    navLabel: 'Page views',
-    tabsLabel: 'Core dictation demos',
-    privacyLabel: 'Processing mode',
-    asrLabel: 'Speech model selector',
-    llmLabel: 'Writing model selector',
-  },
+    title: 'ChimeIn · ' + $('h1').textContent,
+    play: 'Play demo', stop: 'End demo', edit: 'Editable dictation sample', ready: 'You can keep typing now.',
+    scenes: 'Input examples', settings: 'View Mac screenshots', copy: 'Copy', copied: 'Copied', manual: 'Selected, copy manually',
+    dictionary: 'A dictionary suggestion to replace 科色 with Cursor', voice: 'Voice Input with Qwen Live Preview enabled', models: 'The five local speech models in Settings',
+    keyboard: 'ChimeIn Pinyin keyboard suggesting 你好 on iPhone',
+    examples: [
+      ['Don’t ship', ' this build yet.', '\nLet Lisa check the API', ' tomorrow.'],
+      ['Let’s meet on Tuesday,', ' sorry,', ' Wednesday', ' at 3 PM.'],
+      ['Move tomorrow’s review', ' to', ' 3 PM.', ' Translate this.']
+    ],
+    finals: [null, 'Let’s meet on Wednesday at 3 PM.', '把明天的评审会改到下午三点。']
+  }
 };
 
-let activeView = 'overview';
-
-function syncDocumentMeta() {
-  const m = root.lang === 'en' ? META.en : META.zh;
-  document.title = activeView === 'roadmap' ? m.titleRoadmap : m.titleOverview;
-  if (description) description.content = m.desc;
-  if (viewTabsNav) viewTabsNav.setAttribute('aria-label', m.navLabel);
-  if (stageTabs) stageTabs.setAttribute('aria-label', m.tabsLabel);
-  if (privacyGroup) privacyGroup.setAttribute('aria-label', m.privacyLabel);
-  if (asrGroup) asrGroup.setAttribute('aria-label', m.asrLabel);
-  if (llmGroup) llmGroup.setAttribute('aria-label', m.llmLabel);
+let lang = 'zh';
+let scene = 0;
+let timer;
+let copyTimer;
+function showScreen(selected) {
+  const name = selected.dataset.screen;
+  for (const button of screenButtons) button.setAttribute('aria-pressed', button === selected);
+  const image = $('#screen');
+  image.src = $('#zoom').href = './media/' + name + '.webp';
+  image.alt = strings[lang][name];
+  image.width = name === 'models' ? 1160 : 1400;
+  image.height = name === 'models' ? 1020 : 1304;
 }
+for (const button of screenButtons) button.addEventListener('click', () => showScreen(button));
 
-function applyLanguage(code) {
-  root.lang = code === 'en' ? 'en' : 'zh-Hans';
-  syncDocumentMeta();
+// Local text-only examples. Never request a microphone or send the visitor's edits.
+function setPlayback(playing) {
+  clearTimeout(timer);
+  timer = undefined;
+  $('.wave').classList.toggle('playing', playing);
+  replay.querySelector('use').setAttribute('href', playing ? '#stop' : '#play');
+  replay.querySelector('.' + lang).textContent = strings[lang][playing ? 'stop' : 'play'];
 }
-
-// Top-level view tabs: Overview <-> Open Source & Roadmap (#roadmap)
-const viewTabButtons = Array.from(document.querySelectorAll('.view-tabs [role="tab"]'));
-const viewPanels = {
-  overview: document.querySelector('#view-overview'),
-  roadmap: document.querySelector('#view-roadmap'),
-};
-
-function switchView(view, updateHash) {
-  const next = view === 'roadmap' ? 'roadmap' : 'overview';
-  activeView = next;
-  viewTabButtons.forEach((btn) => {
-    btn.setAttribute('aria-selected', String(btn.dataset.view === next));
-  });
-  Object.entries(viewPanels).forEach(([key, panel]) => {
-    if (panel) panel.hidden = key !== next;
-  });
-  if (updateHash) {
-    const targetHash = next === 'roadmap' ? '#roadmap' : '#overview';
-    if (window.location.hash !== targetHash) {
-      history.replaceState(null, '', targetHash);
-    }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+function preview(count) {
+  const parts = strings[lang].examples[scene];
+  sentence.removeAttribute('contenteditable');
+  sentence.setAttribute('aria-readonly', 'true');
+  const marked = document.createElement('span');
+  marked.textContent = parts[count - 1];
+  sentence.replaceChildren(parts.slice(0, count - 1).join(''), marked);
+}
+function finish() {
+  setPlayback(false);
+  const text = strings[lang];
+  const final = text.finals[scene] || text.examples[scene].join('');
+  sentence.textContent = final;
+  sentence.setAttribute('contenteditable', 'plaintext-only');
+  sentence.setAttribute('aria-readonly', 'false');
+  $('#result').textContent = final + ' ' + text.ready;
+}
+function play(index) {
+  setPlayback(true);
+  scene = index;
+  sceneButtons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+  $('#result').textContent = '';
+  const parts = strings[lang].examples[scene];
+  let count = reduced.matches ? parts.length : 1;
+  function next() {
+    preview(count);
+    const last = count === parts.length;
+    count += 1;
+    timer = setTimeout(last ? finish : next, last ? 1400 : 640);
   }
-  syncDocumentMeta();
+  next();
 }
-
-viewTabButtons.forEach((btn, i) => {
-  btn.addEventListener('click', () => switchView(btn.dataset.view, true));
-  btn.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      const nextBtn = viewTabButtons[(i + 1) % viewTabButtons.length];
-      switchView(nextBtn.dataset.view, true);
-      nextBtn.focus();
-    }
-  });
+sceneButtons.forEach((button, index) => button.addEventListener('click', () => play(index)));
+replay.addEventListener('click', () => timer ? finish() : play(scene));
+sentence.addEventListener('focus', () => {
+  if (sentence.isContentEditable) return;
+  finish();
+  getSelection().selectAllChildren(sentence);
+  getSelection().collapseToEnd();
 });
 
-document.querySelectorAll('[data-view-link]').forEach((link) => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    switchView(link.dataset.viewLink, true);
-  });
+function setLanguage(code) {
+  lang = code === 'en' ? 'en' : 'zh';
+  const text = strings[lang];
+  root.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+  document.title = $('meta[property="og:title"]').content = text.title;
+  $('meta[name=description]').content = $('meta[property="og:description"]').content = $('.lead.' + lang).textContent;
+  $('.phone img').alt = text.keyboard;
+  $('.options').setAttribute('aria-label', text.settings);
+  $('.scenes').setAttribute('aria-label', text.scenes);
+  sentence.setAttribute('aria-label', text.edit);
+  showScreen($('.options [aria-pressed=true]'));
+  $('#result').textContent = '';
+  setPlayback(false);
+  preview(text.examples[scene].length);
+}
+setLanguage(new URL(location.href).searchParams.get('lang'));
+$('#language').addEventListener('click', () => {
+  setLanguage(lang === 'zh' ? 'en' : 'zh');
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  history.replaceState(null, '', url);
 });
 
-window.addEventListener('hashchange', () => {
-  if (window.location.hash === '#roadmap') {
-    switchView('roadmap', false);
-  } else if (window.location.hash === '#overview' || window.location.hash === '' || window.location.hash === '#top') {
-    switchView('overview', false);
+$('#copy-build').addEventListener('click', async () => {
+  const code = $('pre code');
+  const label = $('#copy-build .' + lang);
+  const text = strings[lang];
+  clearTimeout(copyTimer);
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    label.textContent = text.copied;
+  } catch {
+    getSelection().selectAllChildren(code);
+    label.textContent = text.manual;
   }
+  copyTimer = setTimeout(() => { label.textContent = text.copy; }, 2400);
 });
 
-// Initialize language & view from URL
-const initialParam = new URLSearchParams(window.location.search).get('lang');
-if (initialParam === 'en' || initialParam === 'zh') {
-  applyLanguage(initialParam);
-}
-if (window.location.hash === '#roadmap') {
-  switchView('roadmap', false);
-} else {
-  syncDocumentMeta();
-}
-
-document.querySelector('#language').addEventListener('click', () => {
-  applyLanguage(root.lang === 'en' ? 'zh' : 'en');
-});
-
-// Hero dictation tabs
-const tabButtons = Array.from(document.querySelectorAll('.stage-tabs [role="tab"]'));
-const tabPanels = Array.from(document.querySelectorAll('.hero-stage [role="tabpanel"]'));
-
-function activateTab(index) {
-  tabButtons.forEach((btn, i) => {
-    const active = i === index;
-    btn.setAttribute('aria-selected', String(active));
-    tabPanels[i].hidden = !active;
-  });
-}
-
-tabButtons.forEach((btn, i) => {
-  btn.addEventListener('click', () => activateTab(i));
-  btn.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') {
-      const next = (i + 1) % tabButtons.length;
-      activateTab(next);
-      tabButtons[next].focus();
-    } else if (e.key === 'ArrowLeft') {
-      const prev = (i - 1 + tabButtons.length) % tabButtons.length;
-      activateTab(prev);
-      tabButtons[prev].focus();
-    }
-  });
-});
-
-// Privacy band: Offline <-> Cloud BYOK toggle
-const privacyStage = document.querySelector('.privacy-stage');
-const privacyButtons = Array.from(document.querySelectorAll('[data-privacy-mode]'));
-
-privacyButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    privacyStage.dataset.mode = btn.dataset.privacyMode;
-    privacyButtons.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
-  });
-});
-
-// Model-Neutral band: interactive Speech x Writing selector
-const asrButtons = Array.from(document.querySelectorAll('[data-picker="asr"] button'));
-const llmButtons = Array.from(document.querySelectorAll('[data-picker="llm"] button'));
-const comboBar = document.querySelector('#combo-bar');
-const comboAsr = document.querySelector('#combo-asr');
-const comboLlmZh = document.querySelector('#combo-llm-zh');
-const comboLlmEn = document.querySelector('#combo-llm-en');
-
-asrButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    asrButtons.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('is-selected', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
-    comboAsr.textContent = btn.dataset.name;
-  });
-});
-
-llmButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    llmButtons.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('is-selected', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
-    comboLlmZh.textContent = btn.dataset.nameZh;
-    comboLlmEn.textContent = btn.dataset.nameEn;
-    comboBar.dataset.cloud = btn.dataset.cloud;
-  });
-});
-
-// Streaming Live Preview replay
-const replayBtn = document.querySelector('#replay-stream');
-const streamZh = document.querySelector('#stream-text-zh');
-const streamEn = document.querySelector('#stream-text-en');
-if (replayBtn && streamZh && streamEn) {
-  const fullZh = streamZh.textContent;
-  const fullEn = streamEn.textContent;
-  const chunksZh = ['今天', '下午三点，', '一起过一遍', '新版', '发布计划'];
-  const chunksEn = ['Walk through ', 'the ', 'release ', 'plan ', 'at 3 PM'];
-  let streamTimer = null;
-
-  replayBtn.addEventListener('click', () => {
-    if (streamTimer) window.clearInterval(streamTimer);
-    let step = 0;
-    streamZh.textContent = '';
-    streamEn.textContent = '';
-    streamTimer = window.setInterval(() => {
-      step += 1;
-      streamZh.textContent = chunksZh.slice(0, step).join('');
-      streamEn.textContent = chunksEn.slice(0, step).join('');
-      if (step >= chunksZh.length) {
-        window.clearInterval(streamTimer);
-        streamTimer = null;
-        streamZh.textContent = fullZh;
-        streamEn.textContent = fullEn;
-      }
-    }, 240);
-  });
-}
-
-// Copy build command on Roadmap tab
-const copyBtn = document.querySelector('#copy-cmd');
-const buildCmd = document.querySelector('#build-cmd');
-if (copyBtn && buildCmd) {
-  const defaultLabel = copyBtn.querySelector('.copy-default');
-  const doneLabel = copyBtn.querySelector('.copy-done');
-  copyBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(buildCmd.textContent.trim());
-      defaultLabel.hidden = true;
-      doneLabel.hidden = false;
-      window.setTimeout(() => {
-        defaultLabel.hidden = false;
-        doneLabel.hidden = true;
-      }, 1800);
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(buildCmd);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-    }
-  });
-}
-
-// Subtle acoustic ribbon curves behind the open hero
+// The decorative lines are fixed Bézier curves, independent of the demo.
 const ribbon = document.querySelector('#ribbon');
-if (ribbon) {
-  for (let line = 0; line <= 28; line++) {
-    const t = line / 28;
-    const path = document.createElementNS(ribbon.namespaceURI, 'path');
-    path.setAttribute('d', [
-      `M-20 ${120 + 140 * t}`,
-      `C180 ${-40 + 420 * t} 260 ${380 - 280 * t} 480 ${185 - 50 * t}`,
-      'S680 175 760 175',
-      `C880 175 960 ${70 + 210 * t} 1120 ${170 + 20 * t}`,
-      `C1280 ${270 - 160 * t} 1350 ${-40 + 460 * t} 1460 ${150 + 70 * t}`,
-    ].join(' '));
-    path.setAttribute('opacity', String((0.12 + 0.28 * Math.sin(t * Math.PI)).toFixed(3)));
-    ribbon.append(path);
-  }
+for (let line = 0; line <= 48; line++) {
+  const t = line / 48;
+  const path = document.createElementNS(ribbon.namespaceURI, 'path');
+  path.setAttribute('d', [
+    `M-20 ${130 + 190 * t}`,
+    `C120 ${-145 + 640 * t} 155 ${550 - 440 * t} 350 ${235 - 85 * t}`,
+    'S610 210 720 210',
+    `C835 210 890 ${55 + 285 * t} 1070 ${205 + 16 * t}`,
+    `C1250 ${355 - 253 * t} 1320 ${-150 + 715 * t} 1460 ${172 + 92 * t}`,
+  ].join(' '));
+  path.setAttribute('opacity', String(.19 + .46 * Math.sin(t * Math.PI)));
+  ribbon.append(path);
 }
