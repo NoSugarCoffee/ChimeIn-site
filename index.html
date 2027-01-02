@@ -34,6 +34,7 @@
     <symbol id="stop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2" fill="currentColor"/></symbol>
     <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8q0 2 3 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
     <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.4.6c.1 1.4-.5 2.8-1.3 3.8-.9 1-2.2 1.8-3.7 1.7-.1-1.3.5-2.8 1.4-3.8.8-.9 2.3-1.6 3.6-1.7ZM20.9 8.1a5.5 5.5 0 0 0-2.6 4.6 5.3 5.3 0 0 0 3.3 4.9c-.5 1.4-1.1 2.6-2 3.8-1 1.5-2.1 2.7-3.6 2.5-1.3 0-2-.8-3.8-.8-1.7 0-2.5.8-3.8.8-1.5 0-2.6-1.4-3.6-2.9C2.2 17.3.7 11.2 3.4 8.1a5.6 5.6 0 0 1 4.8-2.3c1.6 0 3.1 1 4.1 1s2.9-1.3 4.9-1a5.6 5.6 0 0 1 3.7 2.3Z"/></symbol>
   </svg>
   <main>
@@ -54,7 +55,7 @@
         </div>
       </header>
       <section class="hero">
-        <h1 lang="en"><span>Let your mind</span> <span>chime in.</span></h1>
+        <h1 lang="en"><span class="hero-prefix">Let your mind</span> <span class="hero-chime" tabindex="0"><span class="chime-ghost" aria-hidden="true">chime in.</span><span class="chime-stage"><span class="chime-typed-box"><span class="chime-sizer" aria-hidden="true">chime in.</span><span class="chime-ink">chime in.</span></span><i class="chime-caret" aria-hidden="true"></i></span><i class="chime-ripple" aria-hidden="true"></i></span></h1>
         <p class="lead zh">茶米输入法 · 想到就说，<span>音频留在本机，模型随你换。</span></p>
         <p class="lead en">Local-first voice and pinyin input for Mac and iPhone. <span>Audio stays on your device, models are yours to swap,</span> and one dictionary learns from both.</p>
         <div class="actions">
@@ -80,6 +81,7 @@
               <div class="titlebar">
                 <i aria-hidden="true"></i><svg aria-hidden="true"><use href="#file"/></svg>
                 <span class="zh">发布计划.txt</span><span class="en">Release notes.txt</span>
+                <span class="demo-status" aria-hidden="true"><b class="status-dot"></b><span class="status-label"></span></span>
               </div>
               <div class="page">
                 <div id="sentence" role="textbox" aria-label="听写示例" aria-readonly="true" tabindex="0">今天先不要发布这个版本，<br>等 Lisa 确认一下 API，<span>明天再决定。</span></div>
@@ -100,7 +102,7 @@
     </div>
 
     <section class="wrap split" id="mac">
-      <div>
+      <div data-reveal>
         <h2 class="zh">先说半句，<br>再用拼音接上。</h2>
         <h2 class="en">Start with voice.<br>Finish in Pinyin.</h2>
         <p class="zh">在 Mac 上选用 ChimeIn Inline，听写和拼音就能在同一个输入框里接着写。拼音由 librime 驱动。</p>
@@ -123,7 +125,7 @@
           </div>
         </div>
       </div>
-      <figure>
+      <figure data-reveal data-reveal-delay="1">
         <a id="zoom" href="./media/dictionary.webp" target="_blank" rel="noopener">
           <img id="screen" width="1400" height="1304" src="./media/dictionary.webp" alt="词典中的改字建议，科色 → Cursor">
         </a>
@@ -133,12 +135,12 @@
 
     <section id="iphone">
       <div class="wrap split">
-        <div class="phone">
+        <div class="phone" data-reveal>
           <div lang="zh-Hans"><span>ni hao</span></div>
           <img width="1000" height="912" src="./media/keyboard.webp" alt="iPhone 拼音键盘与「你好」候选词">
           <i aria-hidden="true"></i>
         </div>
-        <div>
+        <div data-reveal data-reveal-delay="1">
           <h2 class="zh">在 iPhone 上，<br>长按空格说话。</h2>
           <h2 class="en">On iPhone, hold Space to speak.</h2>
           <p class="zh">开发版基础包实测约 32 MB。首次打开茶米，装好词库就能用 26 键 librime 拼音离线打字。想听写时，再下载本地语音模型。</p>
@@ -151,28 +153,34 @@
     </section>
 
     <section id="privacy" class="wrap split">
-      <div>
+      <div data-reveal>
         <h2 class="zh">音频留在本机。<br>发送由你决定。</h2>
         <h2 class="en">Audio stays local.<br>You press Send.</h2>
         <p class="zh">无论你说的是问题还是命令，茶米只写下可编辑的文字。它不会回答问题、执行指令，也不会替你发消息。</p>
         <p class="en">Even a question or a command becomes editable text. ChimeIn never answers questions, runs commands or sends messages for you.</p>
       </div>
       <dl>
-        <dt><span class="zh">离线听写</span><span class="en">Offline dictation</span></dt>
-        <dd class="zh">音频永不离开设备。个人词典也保存在本机。Mac 写入失败时，草稿会在内存中保留 5 分钟。</dd>
-        <dd class="en">Audio never leaves your device. Your dictionary stays local too. If insertion fails on Mac, a draft stays in memory for five minutes.</dd>
-        <dt><span class="zh">独立选择文字模型</span><span class="en">Choose a separate writing model</span></dt>
-        <dd class="zh">Mac 上可用本地规则整理文字，也可连接 Ollama、LM Studio 或自备密钥的云端模型。启用按口令翻译后，在句尾说「翻译一下」，只翻译前面的内容。</dd>
-        <dd class="en">On Mac, clean up text with local rules or connect Ollama, LM Studio or a cloud model with your own key. Enable translation and end a sentence with “translate this” to translate only what came before.</dd>
-        <dt><span class="zh">逐项授权，随时撤销</span><span class="en">Permission for each feature</span></dt>
-        <dd class="zh">智能整理、英文校对、翻译的云端授权默认全关。更换服务商、接口或模型，须重新授权。自备密钥（BYOK）只存入 macOS 钥匙串。本地处理失败时不转到云端。</dd>
-        <dd class="en">Cloud access starts off for cleanup, English proofreading and translation. Changing provider, endpoint or model requires fresh consent. BYOK keys live only in macOS Keychain. Local failures never trigger a cloud request.</dd>
+        <div class="policy-item" data-reveal>
+          <dt><span class="zh">离线听写</span><span class="en">Offline dictation</span></dt>
+          <dd class="zh">音频永不离开设备。个人词典也保存在本机。Mac 写入失败时，草稿会在内存中保留 5 分钟。</dd>
+          <dd class="en">Audio never leaves your device. Your dictionary stays local too. If insertion fails on Mac, a draft stays in memory for five minutes.</dd>
+        </div>
+        <div class="policy-item" data-reveal data-reveal-delay="1">
+          <dt><span class="zh">独立选择文字模型</span><span class="en">Choose a separate writing model</span></dt>
+          <dd class="zh">Mac 上可用本地规则整理文字，也可连接 Ollama、LM Studio 或自备密钥的云端模型。启用按口令翻译后，在句尾说「翻译一下」，只翻译前面的内容。</dd>
+          <dd class="en">On Mac, clean up text with local rules or connect Ollama, LM Studio or a cloud model with your own key. Enable translation and end a sentence with “translate this” to translate only what came before.</dd>
+        </div>
+        <div class="policy-item" data-reveal data-reveal-delay="2">
+          <dt><span class="zh">逐项授权，随时撤销</span><span class="en">Permission for each feature</span></dt>
+          <dd class="zh">智能整理、英文校对、翻译的云端授权默认全关。更换服务商、接口或模型，须重新授权。自备密钥（BYOK）只存入 macOS 钥匙串。本地处理失败时不转到云端。</dd>
+          <dd class="en">Cloud access starts off for cleanup, English proofreading and translation. Changing provider, endpoint or model requires fresh consent. BYOK keys live only in macOS Keychain. Local failures never trigger a cloud request.</dd>
+        </div>
       </dl>
     </section>
 
     <section id="roadmap">
       <div class="wrap split">
-        <div>
+        <div data-reveal>
           <h2 class="zh">在 Mac 上构建茶米</h2><h2 class="en">Build ChimeIn for Mac</h2>
           <p class="zh">茶米以 MIT 协议开源。Mac 版和 iPhone 开发版都可以从源码构建。Android 版暂缓开发。</p>
           <p class="en">ChimeIn is available under the MIT license. Build the Mac app or the iPhone development version from source. Android development is on hold.</p>
@@ -180,7 +188,7 @@
           <p class="en">Built natively with Rust, NSH and objc2. In a local test, v0.15.0 took about 55 MB on disk. The app and worker used about 29 MB of memory at idle before loading a speech model.</p>
           <a class="link" href="https://github.com/NoSugarCoffee/ChimeIn/blob/main/apps/macos/README.md"><span class="zh">完整构建指南</span><span class="en">Full build guide</span><svg aria-hidden="true"><use href="#external"/></svg></a>
         </div>
-        <div>
+        <div data-reveal data-reveal-delay="1">
           <h3>Apple silicon · macOS 14+</h3>
           <p class="zh">准备好 Xcode 命令行工具、Rust 1.97+ 和 CMake。首次构建需要联网。</p>
           <p class="en">Install Xcode Command Line Tools, Rust 1.97+ and CMake. The first build needs internet access.</p>
