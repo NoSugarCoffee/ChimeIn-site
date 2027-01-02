@@ -195,3 +195,13 @@ footer a:first-child { margin-right: auto; font-weight: 600; color: #fff; font-s
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
 .split p, dd { text-wrap: pretty }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media not all and (forced-colors: active) {
+    h1 span:last-child {
+      background: linear-gradient(105deg, #0b54cd, #196fee 43%, #009b8c 94%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
